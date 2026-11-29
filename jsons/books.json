@@ -1,0 +1,16 @@
+{
+  "baseUrl": "",
+  "books": [
+    {
+      "slug": "al-bayqooniyyah",
+      "title": "Al-Bayqooniyyah (Full)",
+      "arabicTitle": "متن المنظومة البيقونية",
+      "banglaTitle": "মানযূমাতুল বাইকূনিয়্যাহ (অনূদিত বাংলা)",
+      "author": "Al-Imām al-Bayqūnī",
+      "category": "Usool al-Hadith",
+      "pages": 39,
+      "file": "/gemini-translated/AlBayqooniyyah.html",
+      "description": "Bilingual Arabic & contextual Bengali translation with tashkeel, footnotes, and jump-to-page navigation."
+    }
+  ]
+}

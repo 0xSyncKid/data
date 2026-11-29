@@ -1,0 +1,2105 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>AlBayqooniyyah_FULL.pdf (অনূদিত বাংলা)</title>
+      <link href="https://fonts.cdnfonts.com/css/solaimanlipi" rel="stylesheet">
+      <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+      <style>
+        @font-face {
+          font-family: '29LT Riwaya';
+          src: local('29LT Riwaya'), local('29LT Riwaya Regular'), local('29LTRiwaya-Regular');
+          font-weight: 400;
+          font-style: normal;
+          font-display: swap;
+        }
+        @font-face {
+          font-family: '29LT Riwaya';
+          src: local('29LT Riwaya Bold'), local('29LTRiwaya-Bold');
+          font-weight: 700;
+          font-style: normal;
+          font-display: swap;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+          margin: 0;
+          padding: 96px 24px 64px;
+          background: #f1f5f9;
+          color: #1e293b;
+          font-family: 'SolaimanLipi', 'Noto Sans Bengali', sans-serif;
+        }
+        .toolbar {
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          z-index: 100;
+          background: rgba(255, 255, 255, 0.96);
+          backdrop-filter: blur(12px);
+          border-bottom: 1px solid #cbd5e1;
+          padding: 10px 20px;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+        }
+        .toolbar-group {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 8px;
+        }
+        .btn {
+          border: 1px solid #cbd5e1;
+          background: #fff;
+          color: #0f172a;
+          padding: 6px 14px;
+          border-radius: 999px;
+          font-size: 13px;
+          font-weight: 600;
+          cursor: pointer;
+          font-family: 'SolaimanLipi', 'Noto Sans Bengali', sans-serif;
+        }
+        .btn:hover { background: #f8fafc; }
+        .btn.active {
+          background: #047857;
+          color: #fff;
+          border-color: #047857;
+        }
+        .jump-box {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #f1f5f9;
+          padding: 3px 6px;
+          border-radius: 999px;
+          border: 1px solid #cbd5e1;
+        }
+        .jump-input, .jump-select {
+          border: 1px solid #cbd5e1;
+          border-radius: 999px;
+          padding: 4px 10px;
+          font-size: 12.5px;
+          background: #fff;
+          font-family: 'SolaimanLipi', 'Noto Sans Bengali', sans-serif;
+          outline: none;
+        }
+        .book-container {
+          max-width: 1280px;
+          margin: 0 auto;
+          display: flex;
+          flex-direction: column;
+          gap: 36px;
+        }
+        .page {
+          background: #ffffff;
+          border: 1px solid #cbd5e1;
+          border-radius: 14px;
+          box-shadow: 0 8px 28px rgba(15, 23, 42, 0.07);
+          overflow: hidden;
+          margin: 0 auto;
+          width: 100%;
+          scroll-margin-top: 84px;
+        }
+        .page.single-page-width {
+          max-width: 720px;
+        }
+        .page-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 10px 24px;
+          background: #f8fafc;
+          border-bottom: 1px solid #e2e8f0;
+          font-size: 12.5px;
+          color: #475569;
+          font-weight: 700;
+        }
+        .side-by-side {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        .side-by-side.single-col {
+          grid-template-columns: 1fr;
+        }
+        .col-source, .col-bangla {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          padding: 30px 36px;
+        }
+        .col-source {
+          border-right: 1px solid #e2e8f0;
+          background: #fcfbf9;
+        }
+        .side-by-side.single-col .col-source {
+          border-right: 0;
+        }
+        .book-running-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 12px;
+          font-size: 0.88em;
+          color: #64748b;
+          border-bottom: 1px solid #e2e8f0;
+          padding-bottom: 10px;
+          margin-bottom: 20px;
+        }
+        .arabic-text {
+          font-family: '29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif;
+          font-size: 1.48em;
+          line-height: 2.25;
+          color: #0f172a;
+          text-align: right;
+          direction: rtl;
+        }
+        .source-ltr .arabic-text {
+          text-align: left;
+          direction: ltr;
+          font-family: 'SolaimanLipi', 'Noto Sans Bengali', sans-serif;
+          font-size: 1.15em;
+          line-height: 1.9;
+        }
+        .bangla-text {
+          font-family: 'SolaimanLipi', 'Noto Sans Bengali', sans-serif;
+          font-size: 1.14em;
+          line-height: 2;
+          color: #1e293b;
+        }
+        .footnote-divider {
+          width: 38%;
+          border: 0;
+          border-top: 1px solid #94a3b8;
+          margin: 22px 0 12px;
+        }
+        .source-rtl .footnote-divider {
+          margin-left: auto;
+          margin-right: 0;
+        }
+        .arabic-footnotes {
+          font-family: '29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif;
+          font-size: 1.05em;
+          line-height: 1.95;
+          color: #475569;
+          direction: rtl;
+          text-align: right;
+        }
+        .bangla-footnotes {
+          font-family: 'SolaimanLipi', 'Noto Sans Bengali', sans-serif;
+          font-size: 0.94em;
+          line-height: 1.85;
+          color: #475569;
+        }
+        .book-running-footer {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 12px;
+          margin-top: 22px;
+          padding-top: 10px;
+          border-top: 1px solid #e2e8f0;
+          font-size: 0.85em;
+          color: #64748b;
+        }
+        .hidden-col { display: none !important; }
+        .empty-notice {
+          display: none;
+          max-width: 640px;
+          margin: 24px auto;
+          padding: 18px 24px;
+          border-radius: 12px;
+          background: #fef3c7;
+          border: 1px solid #fcd34d;
+          color: #78350f;
+          text-align: center;
+          font-weight: 600;
+        }
+        .empty-notice.visible { display: block; }
+        sup { color: #047857; font-weight: 700; padding: 0 2px; }
+        p { margin: 0 0 0.85em; }
+        h1, h2, h3 { text-align: center; margin: 0.65em 0 0.45em; }
+        blockquote { border-inline-start: 3px solid #cbd5e1; padding-inline-start: 1em; margin: 0.8em 0; }
+        .verse { text-align: center; font-style: italic; margin: 0.8em 0; }
+        @media (max-width: 900px) {
+          .side-by-side { grid-template-columns: 1fr; }
+          .col-source { border-right: 0; border-bottom: 1px solid #e2e8f0; }
+        }
+        @media print {
+          body { padding: 0; background: #fff; }
+          .toolbar { display: none !important; }
+          .page { box-shadow: none; border: 1px solid #e2e8f0; break-after: page; }
+        }
+      </style>
+    </head><body>
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <strong>AlBayqooniyyah_FULL.pdf</strong>
+              </div>
+              <div class="toolbar-group">
+                <button id="btn-src" class="btn active" onclick="toggleSource()">মূল পাঠ দেখান/লুকান</button>
+                <button id="btn-tr" class="btn active" onclick="toggleTranslation()">অনুবাদ দেখান/লুকান</button>
+                <div class="jump-box">
+                  <button class="btn" style="padding:3px 9px" onclick="stepPage(-1)" title="আগের পৃষ্ঠা">‹</button>
+                  <select id="jump-select" class="jump-select" onchange="jumpToPage(this.value)"><option value="pdf-page-1">পৃষ্ঠা 1</option><option value="pdf-page-2">পৃষ্ঠা 2 (বই: ٢)</option><option value="pdf-page-3">পৃষ্ঠা 3 (বই: ٣)</option><option value="pdf-page-4">পৃষ্ঠা 4 (বই: ٤)</option><option value="pdf-page-5">পৃষ্ঠা 5 (বই: ٥)</option><option value="pdf-page-6">পৃষ্ঠা 6 (বই: ٦)</option><option value="pdf-page-7">পৃষ্ঠা 7 (বই: ٧)</option><option value="pdf-page-8">পৃষ্ঠা 8 (বই: ٨)</option><option value="pdf-page-9">পৃষ্ঠা 9 (বই: ٩)</option><option value="pdf-page-10">পৃষ্ঠা 10 (বই: ١٠)</option><option value="pdf-page-11">পৃষ্ঠা 11 (বই: ١١)</option><option value="pdf-page-12">পৃষ্ঠা 12 (বই: ١٢)</option><option value="pdf-page-13">পৃষ্ঠা 13 (বই: ١٣)</option><option value="pdf-page-14">পৃষ্ঠা 14 (বই: ١٤)</option><option value="pdf-page-15">পৃষ্ঠা 15 (বই: ١٥)</option><option value="pdf-page-16">পৃষ্ঠা 16 (বই: ١٦)</option><option value="pdf-page-17">পৃষ্ঠা 17 (বই: ١٧)</option><option value="pdf-page-18">পৃষ্ঠা 18 (বই: ١٨)</option><option value="pdf-page-19">পৃষ্ঠা 19 (বই: ١٩)</option><option value="pdf-page-20">পৃষ্ঠা 20 (বই: ٢٠)</option><option value="pdf-page-21">পৃষ্ঠা 21 (বই: ٢١)</option><option value="pdf-page-22">পৃষ্ঠা 22 (বই: ٢٢)</option><option value="pdf-page-23">পৃষ্ঠা 23 (বই: ٢٣)</option><option value="pdf-page-24">পৃষ্ঠা 24 (বই: ٢٤)</option><option value="pdf-page-25">পৃষ্ঠা 25 (বই: ٢٥)</option><option value="pdf-page-26">পৃষ্ঠা 26 (বই: ٢٦)</option><option value="pdf-page-27">পৃষ্ঠা 27 (বই: ٢٧)</option><option value="pdf-page-28">পৃষ্ঠা 28 (বই: ٢٨)</option><option value="pdf-page-29">পৃষ্ঠা 29 (বই: ٢٩)</option><option value="pdf-page-30">পৃষ্ঠা 30 (বই: ٣٠)</option><option value="pdf-page-31">পৃষ্ঠা 31 (বই: ٣١)</option><option value="pdf-page-32">পৃষ্ঠা 32 (বই: ٣٢)</option><option value="pdf-page-33">পৃষ্ঠা 33 (বই: ٣٣)</option><option value="pdf-page-34">পৃষ্ঠা 34 (বই: ٣٤)</option><option value="pdf-page-35">পৃষ্ঠা 35 (বই: ٣٥)</option><option value="pdf-page-36">পৃষ্ঠা 36 (বই: ٣٦)</option><option value="pdf-page-37">পৃষ্ঠা 37 (বই: ٣٧)</option><option value="pdf-page-38">পৃষ্ঠা 38 (বই: ٣٨)</option><option value="pdf-page-39">পৃষ্ঠা 39 (বই: ٣٩)</option></select>
+                  <input id="jump-num" class="jump-input" type="text" placeholder="পৃষ্ঠা..." style="width:78px" onkeydown="if(event.key==='Enter') jumpToPage(this.value)" />
+                  <button class="btn active" style="padding:4px 10px" onclick="jumpToPage(document.getElementById('jump-num').value)">যান</button>
+                  <button class="btn" style="padding:3px 9px" onclick="stepPage(1)" title="পরের পৃষ্ঠা">›</button>
+                </div>
+              </div>
+            </div>
+          <div id="empty-notice" class="empty-notice">মূল পাঠ এবং অনুবাদ উভয়ই লুকানো আছে। দেখার জন্য ওপরের বাটন থেকে যেকোনো একটি চালু করুন।</div><div class="book-container">
+                  <article class="page" id="pdf-page-1" data-page="1" data-printed-page="">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 1 (482 × 680px)</span>
+                      <span class="printed-page-num"></span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          
+                          <div class="arabic-text"><h1 class="text-center">بَرْنَامَجُ شُرُوحِ</h1><h1 class="text-center" style="color: red;">مُتُونِ طَالِبِ الْعِلْمِ</h1><p class="text-center">تَحْتَ إِشْرَافِ الشَّيْخِ</p><h2 class="text-center">د. عَبْدُ الْمُحْسِنِ بْنِ مُحَمَّدٍ الْقَاسِمِ</h2><p class="text-center">إِمَامُ وَخَطِيبُ الْمَسْجِدِ النَّبَوِيِّ الشَّرِيفِ</p><h3 class="text-center" style="color: magenta;">شَرْحُ مَنْظُومَةِ الْبَيْقُونِيِّ</h3></div>
+                        </div>
+                        <div>
+                          
+                          
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          
+                          <div class="bangla-text"><h1 class="text-center">মুতুন ত্বলিবিল ইলম-এর ব্যাখ্যা কর্মসূচি</h1><h1 class="text-center" style="color: red;">মুতুন ত্বলিবিল ইলম (জ্ঞানান্বেষীর পাঠ্যসমূহ)</h1><p class="text-center">তত্ত্বাবধানে:</p><h2 class="text-center">ড. আব্দুল মুহসিন বিন মুহাম্মদ আল-কাসিম</h2><p class="text-center">মসজিদে নববীর ইমাম ও খতিব</p><h3 class="text-center" style="color: magenta;">মানযুমাতুল বাইক্বুনি-এর ব্যাখ্যা</h3></div>
+                        </div>
+                        <div>
+                          
+                          
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-2" data-page="2" data-printed-page="٢">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 2 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٢</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مَنْظُومَةِ الْبَيْقُونِيِّ</span>
+                                  <span>٢</span>
+                                </div>
+                          <div class="arabic-text"><p class="text-center">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p><h2 class="text-center">الْمُقَدِّمَةُ</h2><p>الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى أَشْرَفِ الْأَنْبِيَاءِ وَالْمُرْسَلِينَ نَبِيِّنَا مُحَمَّدٍ، وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ.</p><p>وَبَعْدُ:</p><p>فَهَذِهِ مَنْظُومَةُ الْبَيْقُونِيِّ، وَتُسَمَّى بِالْبَيْقُونِيَّةِ؛ نِسْبَةً إِلَى نَاظِمِهَا عُمَرَ، وَقِيلَ: طَهَ بْنُ مُحَمَّدِ بْنِ فُتُوحٍ الْبَيْقُونِيُّ، الْمُتَوَفَّى فِي الْقَرْنِ الْحَادِي عَشَرَ<sup>(١)</sup>، وَقَدْ وَضَعَ هَذِهِ الْمَنْظُومَةَ الْمُخْتَصَرَةَ الْبَدِيعَةَ الْجَامِعَةَ الشَّامِلَةَ لِجُلِّ أَقْسَامِ الْحَدِيثِ، وَهِيَ أَرْبَعَةٌ وَثَلَاثُونَ (٣٤) بَيْتًا، كَمَا قَالَ فِي آخِرِهَا:</p><div class="verse">فَوْقَ الثَّلَاثِينَ بِأَرْبَعٍ أَتَتْ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; أَبْيَاتُهَا ثُمَّ بِخَيْرٍ خُتِمَتْ</div><p>أَسْأَلُ اللَّهَ أَنْ يَنْفَعَنَا بِمَا عَلَّمَنَا، وَأَنْ يُعَلِّمَنَا مَا يَنْفَعُنَا، وَأَنْ يَزِيدَنَا عِلْمًا وَعَمَلًا.</p><p>وَصَلَّى اللَّهُ عَلَى نَبِيِّنَا مُحَمَّدٍ، وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ تَسْلِيمًا.</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="arabic-footnotes"><p><sup>(١)</sup> يُنْظَرُ: الْأَعْلَامُ لِلزِّرِكْلِيِّ (٥/ ٦٤)، مُعْجَمُ الْمُؤَلِّفِينَ لِعُمَرَ رِضَا (٥/ ٤٤).</p></div>
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٢</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শরহু মানজুমাতিল বাইকুনি</span>
+                                  <span>٢</span>
+                                </div>
+                          <div class="bangla-text"><p class="text-center">পরম করুণাময় অসীম দয়ালু আল্লাহর নামে।</p><h2 class="text-center">ভূমিকা</h2><p>সকল প্রশংসা মহাবিশ্বের প্রতিপালক আল্লাহর জন্য। আর সালাত ও সালাম বর্ষিত হোক সকল নবী ও রাসূলগণের মধ্যে সর্বশ্রেষ্ঠ আমাদের নবী মুহাম্মদ (সা.)-এর ওপর এবং তাঁর পরিবার-পরিজন ও সকল সঙ্গীর ওপর।</p><p>অতঃপর:</p><p>এটি হলো ‘মানজুমাতুল বাইকুনি’ (আল-বাইকুনি কাব্য), যাকে ‘বাইকুনিয়া’ নামেও অভিহিত করা হয়; এটি এর রচয়িতা উমরের প্রতি নিসবত বা সম্বোধন করে করা হয়েছে। আর বলা হয়: তাঁর নাম হলো ত্বহা ইবনে মুহাম্মদ ইবনে ফুতূহ আল-বাইকুনি, যিনি একাদশ শতাব্দীতে ইন্তেকাল করেন<sup>১</sup>। তিনি ইলমে হাদীসের অধিকাংশ প্রকারকে অন্তর্ভুক্ত করে অতি চমৎকার এবং সংক্ষিপ্ত এক সারগর্ভ কাব্য রচনা করেছেন, যা মোট চৌত্রিশ (৩৪)টি চরণের সমন্বয়ে গঠিত, যেমনটি তিনি এর শেষে বলেছেন:</p><div class="verse">(ত্রিশের ওপর আরও চারটি চরণে এটি রচিত হয়েছে, অতঃপর কল্যাণের সাথে এটি সমাপ্ত হয়েছে।)</div><p>আমি আল্লাহর কাছে প্রার্থনা করি যেন তিনি আমাদের যা শিক্ষা দিয়েছেন তা দ্বারা আমাদের উপকৃত করেন এবং যা আমাদের জন্য কল্যাণকর তা আমাদের শিক্ষা দেন, আর আমাদের ইলম (জ্ঞান) ও আমল (সৎকর্ম) বৃদ্ধি করে দেন।</p><p>এবং মহান আল্লাহ আমাদের নবী মুহাম্মদ (সা.), তাঁর পরিবার-পরিজন ও সকল সঙ্গীর ওপর সালাত ও পূর্ণাঙ্গ সালাম বর্ষণ করুন।</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="bangla-footnotes"><p><sup>১</sup> দ্রষ্টব্য: আয-যিরিকলি প্রণীত ‘আল-আ‘লাম’ (৫/৬৪), উমর রেজা প্রণীত ‘মু‘জামুল মুআল্লিফীন’ (৫/৪৪)।</p></div>
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٢</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-3" data-page="3" data-printed-page="٣">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 3 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٣</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مُتُونِ طَالِبِ الْعِلْمِ</span>
+                                  <span>٣</span>
+                                </div>
+                          <div class="arabic-text"><p>مَزِيدًا.</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٣</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">ইলম অন্বেষণকারীর মূলপাঠসমূহের ব্যাখ্যা</span>
+                                  <span>٣</span>
+                                </div>
+                          <div class="bangla-text"><p>আরও বৃদ্ধি।</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٣</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-4" data-page="4" data-printed-page="٤">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 4 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٤</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مَنْظُومَةِ البَيْقُونِيِّ</span>
+                                  <span>٤</span>
+                                </div>
+                          <div class="arabic-text"><h2 class="text-center"><span style="color: #e91e63;">تَرْجَمَةُ النَّاظِمِ رَحِمَهُ اللهُ</span></h2><p><strong><span style="color: #e91e63;">اسْمُهُ وَنَسَبُهُ وَمَوْلِدُهُ:</span></strong></p><p>هُوَ: عُمَرُ - وَقِيلَ: طه - بْنُ مُحَمَّدِ بْنِ فُتُوحٍ البَيْقُونِيُّ، الدِّمَشْقِيُّ، الشَّافِعِيُّ.</p><p>وَالبَيْقُونِيُّ: نِسْبَةٌ إِلَى بَيْقُونَ؛ قَالَ مُحَمَّدُ بَدْرُ الدِّينِ رَحِمَهُ اللهُ فِي آخِرِ شَرْحِهِ لِلْبَيْقُونِيَّةِ: «تَوَقَّفَ فِي هَذِهِ النِّسْبَةِ غَالِبُ مَنْ كَتَبَهَا هُنَا، وَرَأَيْتُ لِبَعْضِهِمْ أَنَّهَا إِلَى بَيْقُونَ؛ قَرْيَةٌ فِي إِقْلِيمِ أَذَرْبِيجَانَ بِقُرْبِ الأَكْرَادِ»<sup>(١)</sup>.</p><p>وَلَيْسَ لِلنَّاظِمِ رَحِمَهُ اللهُ تَرْجَمَةٌ مُوَسَّعَةٌ، فَالمَصَادِرُ الَّتِي تَرْجَمَتْ لِلنَّاظِمِ لَا تَكَادُ يُوجَدُ فِيهَا مَعْلُومَاتٌ وَافِيَةٌ عَنْهُ، قَالَ الحَمَوِيُّ رَحِمَهُ اللهُ: «لَمْ أَقِفْ لِلنَّاظِمِ رَحِمَهُ اللهُ عَلَى تَرْجَمَةٍ يُعْلَمُ مِنْهُ اسْمُهُ وَحَالُهُ، وَلَا أَدْرِي مَا هَذِهِ النِّسْبَةُ، هَلْ هِيَ لِبَلْدَةٍ، أَوْ قَرْيَةٍ، أَوْ أَبٍ، أَوْ جَدٍّ»<sup>(٢)</sup>.</p><p>وَقَالَ الزُّرْقَانِيُّ رَحِمَهُ اللهُ: «لَمْ أَقِفْ لَهُ عَلَى اسْمٍ، وَلَا تَرْجَمَةٍ، وَلَا مَا هُوَ مَنْسُوبٌ إِلَيْهِ»<sup>(٣)</sup>.</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="arabic-footnotes"><p><sup>(١)</sup> الدُّرَرُ البَهِيَّةُ فِي شَرْحِ المَنْظُومَةِ البَيْقُونِيَّةِ (ص١١٦).</p><p><sup>(٢)</sup> تَلْقِيحُ الفِكْرِ بِشَرْحِ مَنْظُومَةِ الأَثَرِ (ص١٤٢).</p><p><sup>(٣)</sup> شَرْحُ المَنْظُومَةِ البَيْقُونِيَّةِ (ص٢٢٨).</p></div>
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٤</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহু মানযুমাতিল বাইকুনিয়্যাহ</span>
+                                  <span>٤</span>
+                                </div>
+                          <div class="bangla-text"><h2 class="text-center">মূল লেখকের (নাযেম) পরিচিতি (রাহিমাহুল্লাহ)</h2><p><strong>তাঁর নাম, বংশ ও জন্ম:</strong></p><p>তিনি হলেন: উমর —মতান্তরে তহা— ইবনে মুহাম্মাদ ইবনে ফুতূহ আল-বাইকুনি, আদ-দিমাশকি (দামেশকি), আশ-শাফিয়ি।</p><p>‘বাইকুনি’ শব্দটি ‘বাইকুন’-এর দিকে সম্বন্ধযুক্ত। মুহাম্মাদ বদরুদ্দীন (রাহিমাহুল্লাহ) ‘মানযুমাতুল বাইকুনিয়্যাহ’-এর ব্যাখ্যার শেষ দিকে বলেন: “এখানে যারা এ বিষয়ে লিখেছেন, তাদের অধিকাংশ এই সম্বন্ধের ব্যাপারে থমকে গিয়েছেন (অর্থাৎ স্পষ্ট করতে পারেননি)। তবে আমি কারো কারো লেখায় পেয়েছি যে, এটি ‘বাইকুন’ এর দিকে সম্বন্ধিত; যা আজারবাইজান অঞ্চলের কুর্দিদের নিকটবর্তী একটি গ্রাম।”<sup>(১)</sup></p><p>নাযেম (রাহিমাহুল্লাহ)-এর কোনো বিস্তারিত জীবনী পাওয়া যায় না। যেসব উৎসগ্রন্থ নাযেম সম্পর্কে লিখেছে, সেগুলোতে তাঁর সম্পর্কে প্রায় কোনো পর্যাপ্ত তথ্যই নেই। আল-হামাভি (রাহিমাহুল্লাহ) বলেন: “আমি নাযেম (রাহিমাহুল্লাহ)-এর এমন কোনো জীবনী পাইনি যার মাধ্যমে তাঁর নাম ও অবস্থা জানা যায়। এমনকি আমি এটাও জানি না যে, এই নিসবত (সম্বন্ধ) কিসের দিকে? এটি কোনো শহর, গ্রাম নাকি পিতা বা দাদার দিকে সম্বন্ধযুক্ত?”<sup>(২)</sup></p><p>আর যুরকানি (রাহিমাহুল্লাহ) বলেন: “আমি তাঁর নাম, জীবনী বা যা তাঁর দিকে সম্বন্ধযুক্ত—এগুলোর কোনোটিরই হদিস পাইনি।”<sup>(৩)</sup></p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="bangla-footnotes"><p><sup>(১)</sup> আদ-দুরারুল বাহিয়্যাহ ফি শারহিল মানযুমাতিল বাইকুনিয়্যাহ (পৃ. ১১৬)।</p><p><sup>(২)</sup> তালকীহুল ফিকর বি-শারহি মানযুমাতিল আসার (পৃ. ১৪২)।</p><p><sup>(৩)</sup> শারহুল মানযুমাতিল বাইকুনিয়্যাহ (পৃ. ২২৮)।</p></div>
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٤</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-5" data-page="5" data-printed-page="٥">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 5 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٥</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مُتُونِ طَالِبِ الْعِلْمِ</span>
+                                  <span>٥</span>
+                                </div>
+                          <div class="arabic-text"><p>وَقَالَ الدِّمْيَاطِيُّ رَحِمَهُ اللهُ: «الْبَيْقُونِيُّ: بِفَتْحِ الْمُوَحَّدَةِ، وَسُكُونِ التَّحْتِيَّةِ، وَبِالْقَافِ، وَبَعْدَ الْوَاوِ نُونٌ، وَلَمْ أَقِفْ لَهُ رَحِمَهُ اللهُ عَلَى تَرْجَمَةٍ»<sup>(١)</sup>.</p><p>وَقَالَ الْأُجْهُورِيُّ رَحِمَهُ اللهُ: «وُجِدَ بِهَامِشِ نُسْخَةٍ عَلَيْهَا خَطُّ النَّاظِمِ مَا نَصُّهُ: وَاسْمُهُ الشَّيْخُ عُمَرُ ابْنُ الشَّيْخِ مُحَمَّدِ بْنِ فُتُوحٍ الدِّمَشْقِيُّ، الشَّافِعِيُّ»<sup>(٢)</sup>.</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="arabic-footnotes"><p><sup>(١)</sup> صَفْوَةُ الْمُلَحِ بِشَرْحِ مَنْظُومَةِ الْبَيْقُونِيِّ فِي فَنِّ الْمُصْطَلَحِ (ص ٢٢٢).</p><p><sup>(٢)</sup> حَاشِيَةُ الْأُجْهُورِيِّ عَلَى شَرْحِ الْمَنْظُومَةِ الْبَيْقُونِيَّةِ (ص ٢١).</p></div>
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٥</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহু মুতূনি ত্বলিবিিল ইলম</span>
+                                  <span>٥</span>
+                                </div>
+                          <div class="bangla-text"><p>এবং দিমইয়াতী (রহিমাহুল্লাহ) বলেছেন: «'আল-বাইকূনী': ‘বা’ অক্ষরে ফাতহাহ (যবর), এবং ‘ইয়া’ অক্ষরে সুকুন যোগে, অতঃপর ‘ক্বাফ’ ও ‘ওয়াও’-এর পরে ‘নূন’। আমি তাঁর (রহিমাহুল্লাহ) কোনো জীবনী খুঁজে পাইনি»<sup>১</sup>।</p><p>এবং উজহুরী (রহিমাহুল্লাহ) বলেছেন: «মূল লেখকের (নাজেম) স্বহস্তে লিখিত একটি কপির টীকায় (হাশিয়া) যা পাওয়া যায় তার পাঠ নিম্নরূপ: তাঁর নাম শাইখ উমর ইবনুশ শাইখ মুহাম্মাদ ইবনু ফুতুহ আদ-দিমাশকী আশ-শাফিয়ী»<sup>২</sup>।</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="bangla-footnotes"><p><sup>১</sup> সাফওয়াতুল মুলাহ বি-শারহি মানযূমাতিল বাইকূনী ফী ফান্নিল মুস্তলাহ (পৃ. ২২২)।</p><p><sup>২</sup> হাশিয়াতুল উজহুরী আলা শারহিল মানযূমাতিল বাইকূনীয়্যাহ (পৃ. ২১)।</p></div>
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٥</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-6" data-page="6" data-printed-page="٦">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 6 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٦</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مَنْظُومَةِ الْبَيْقُونِيِّ</span>
+                                  <span>٦</span>
+                                </div>
+                          <div class="arabic-text"><h3 class="text-center" style="color: #d81b60;">نَشْأَتُهُ وَطَلَبُهُ لِلْعِلْمِ وَمُؤَلَّفَاتُهُ وَوَفَاتُهُ وَثَنَاءُ الْعُلَمَاءِ عَلَيْهِ:</h3><p>لَمْ يَرِدْ فِي الْمَصَادِرِ شَيْءٌ عَنْ نَشْأَتِهِ وَطَلَبِهِ لِلْعِلْمِ.</p><p>وَلَا يُعْرَفُ مِنْ مُؤَلَّفَاتِهِ سِوَى هَذَا النَّظْمِ - «الْمَنْظُومَةُ الْبَيْقُونِيَّةُ» -.</p><p>وَأَمَّا وَفَاتُهُ: فَقَدْ ذُكِرَ أَنَّهُ تُوُفِّيَ نَحْوَ سَنَةِ (١٠٨٠هـ)<sup>(١)</sup>.</p><p>وَقَدْ أَثْنَى عَلَيْهِ كَثِيرٌ مِنَ الْعُلَمَاءِ، وَأَشَادُوا بِعِلْمِهِ وَدِينِهِ، وَمِنْ ذَلِكَ:</p><p>قَالَ الدِّمْيَاطِيُّ رَحِمَهُ اللهُ: «الْإِمَامُ الْعَلَّامَةُ، وَالْهُمَامُ<sup>(٢)</sup> الْفَهَّامَةُ»<sup>(٣)</sup>.</p><p>وَقَالَ الْأُجْهُورِيُّ رَحِمَهُ اللهُ: «النَّاظِمُ رَحِمَهُ اللهُ لِإِخْلَاصِهِ لَمْ يُبَيِّنْ نَسَبَهُ وَلَا بَلَدَهُ وَلِهَذَا عَمَّ النَّفْعُ بِهَذِهِ الْمُقَدِّمَةِ»<sup>(٤)</sup>.</p><p>وَقَالَ رِضَا كَحَّالَةُ رَحِمَهُ اللهُ: «مُحَدِّثٌ أُصُولِيٌّ»<sup>(٥)</sup>.</p><p>وَقَالَ مُحَمَّدُ بْنُ حَسَنٍ التَّهَامِيُّ رَحِمَهُ اللهُ: «الْعَلَّامَةُ الْمُتَصَدِّي لِإِفَادَةِ...»</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="arabic-footnotes"><p><sup>(١)</sup> الْأَعْلَام (٥ / ٦٤)، مُعْجَمُ الْمُؤَلِّفِينَ (٥ / ٤٤).</p><p><sup>(٢)</sup> الْهُمَامُ: الْمَلِكُ الْعَظِيمُ الْهِمَّةِ. الصِّحَاح (٥ / ٢٠٦٢).</p><p><sup>(٣)</sup> صَفْوَةُ الْمِلْحِ (ص ٥٦).</p><p><sup>(٤)</sup> حَاشِيَةُ الْأُجْهُورِيِّ (ص ٢١).</p><p><sup>(٥)</sup> مُعْجَمُ الْمُؤَلِّفِينَ (٥ / ٤٤).</p></div>
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٦</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শরহে মানজুমাতুল বাইকুনি</span>
+                                  <span>٦</span>
+                                </div>
+                          <div class="bangla-text"><h3 class="text-center">তাঁর জন্ম, জ্ঞানার্জন, রচনাবলি, মৃত্যু এবং তাঁর সম্পর্কে ওলামায়ে কেরামের প্রশংসা:</h3><p>তাঁর জন্ম ও জ্ঞানার্জন সম্পর্কে নির্ভরযোগ্য কোনো উৎস থেকে তেমন কিছু জানা যায়নি।</p><p>তাঁর রচনাবলি থেকে এই কাব্যটি —«আল-মানজুমাতুল বাইকুনিয়্যাহ্»— ব্যতীত অন্য কোনোটি পরিচিত নয়।</p><p>আর তাঁর মৃত্যুর ব্যাপারে উল্লেখ করা হয়েছে যে, তিনি আনুমানিক ১০৮০ হিজরি সনে ইন্তেকাল করেন<sup>১</sup>।</p><p>অনেক আলেম তাঁর প্রশংসা করেছেন এবং তাঁর জ্ঞান ও দ্বীনদারির উচ্চকিত গুণগান গেয়েছেন। তন্মধ্যে উল্লেখযোগ্য হলো:</p><p>দিমইয়াতি (রাহিমাহুল্লাহ) বলেন: «তিনি ছিলেন ইমাম, আল্লামা (মহা বিজ্ঞ) এবং উচ্চাকাঙ্ক্ষী<sup>২</sup> মহাজ্ঞানী»<sup>৩</sup>।</p><p>উজহুরি (রাহিমাহুল্লাহ) বলেন: «নাযিম (গ্রন্থকার) রহমাতুল্লাহি আলাইহি তাঁর মুখলিস বা একনিষ্ঠ হওয়ার কারণে নিজের বংশ পরিচয় বা তাঁর দেশ সম্পর্কে কিছু বর্ণনা করেননি; আর এ কারণেই এই ভূমিকা গ্রন্থটির উপকারিতা সর্বব্যাপী হয়েছে»<sup>৪</sup>।</p><p>রিদা কাহহালাহ (রাহিমাহুল্লাহ) বলেন: «তিনি ছিলেন একজন মুহাদ্দিস ও উসুলি (নীতিশাস্ত্রবিদ)»<sup>৫</sup>।</p><p>মুহাম্মদ ইবনে হাসান আত-তিহামি (রাহিমাহুল্লাহ) বলেন: «তিনি ছিলেন সেই আল্লামা বা বিদগ্ধ পণ্ডিত যিনি উপকার পৌঁছানোর লক্ষ্যে মনোনিবেশ করেছিলেন...»</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="bangla-footnotes"><p><sup>১</sup> আল-আ'লাম (৫/৬৪), মু'জামুল মুআল্লিফীন (৫/৪৪)।</p><p><sup>২</sup> আল-হুমাম (الهمام): মহান হিম্মত বা উচ্চাকাঙ্ক্ষী অধিপতি। আস-সিহাহ (৫/২০৬২)।</p><p><sup>৩</sup> সাফওয়াতুল মিলহ্ (পৃ. ৫৬)।</p><p><sup>৪</sup> হাশিয়াতুল উজহুরি (পৃ. ২১)।</p><p><sup>৫</sup> মু'জামুল মুআল্লিফীন (৫/৪৪)।</p></div>
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٦</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-7" data-page="7" data-printed-page="٧">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 7 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٧</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مُتُونِ طَالِبِ الْعِلْمِ</span>
+                                  <span>٧</span>
+                                </div>
+                          <div class="arabic-text"><p>الرَّاغِبِينَ، الْمُفِيدِ لِلطَّالِبِينَ»<sup>(١)</sup>.</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="arabic-footnotes"><p><sup>(١)</sup> الْمَوَاهِبُ السَّنِيَّةُ وَالْمَوَارِدُ الْهَنِيَّةُ شَرْحُ الْمَنْظُومَةِ الْبَيْقُونِيَّةِ (ص ٢٢٩).</p></div>
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٧</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">জ্ঞানান্বেষীদের পাঠ্যপুস্তকসমূহের ব্যাখ্যা</span>
+                                  <span>٧</span>
+                                </div>
+                          <div class="bangla-text"><p>আগ্রহীগণের জন্য, যা জ্ঞানান্বেষীদের জন্য কল্যাণকর।”<sup>১</sup>।</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="bangla-footnotes"><p><sup>১</sup> আল-মাওয়াহিবুস সানিয়্যাহ ওয়াল মাওয়ারিদুল হানিয়্যাহ শারহুল মানযুমাতিল বাইকুনিয়্যাহ (পৃ. ২২৯)।</p></div>
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٧</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-8" data-page="8" data-printed-page="٨">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 8 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٨</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مَنْظُومَةِ الْبَيْقُونِيِّ</span>
+                                  <span>٨</span>
+                                </div>
+                          <div class="arabic-text"><div class="verse">
+<p>١- أَبْدَأُ بِالْحَمْدِ مُصَلِّيًا عَلَىٰ ... مُحَمَّدٍ خَيْرِ نَبِيٍّ أُرْسِلَا</p>
+<p>٢- وَذِي مِنْ أَقْسَامِ الْحَدِيثِ عِدَّهْ ... وَكُلُّ وَاحِدٍ أَتَىٰ وَحَدَّهْ</p>
+</div>
+<p>قَالَ رَحِمَهُ اللَّهُ: (أَبْدَأُ بِالْحَمْدِ) يَعْنِي: أَبْدَأُ مَنْظُومَتِي هَذِهِ بِحَمْدِ اللَّهِ سُبْحَانَهُ، وَقَدْ كَانَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَبْدَأُ مُكَاتَبَاتِهِ وَخُطَبَهُ بِحَمْدِ اللَّهِ سُبْحَانَهُ، وَالثَّنَاءِ عَلَيْهِ، وَأَمَّا حَدِيثُ: «كُلُّ أَمْرٍ ذِي بَالٍ لَا يُبْدَأُ فِيهِ بِحَمْدِ اللَّهِ أَقْطَعُ»<sup>(١)</sup>؛ فَهُوَ حَدِيثٌ ضَعِيفٌ.</p>
+<p>(مُصَلِّيًا عَلَىٰ مُحَمَّدٍ) يَعْنِي: مَعَ حَمْدِي لِلَّهِ أُصَلِّي عَلَى النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ (خَيْرِ نَبِيٍّ أُرْسِلَا) وَخَاتَمِهِمْ؛ كَمَا قَالَ عَنْ نَفْسِهِ: «وَأَنَا خَاتَمُ النَّبِيِّينَ»<sup>(٢)</sup>، وَهُوَ أَفْضَلُهُمْ؛ كَمَا قَالَ عَلَيْهِ الصَّلَاةُ وَالسَّلَامُ فِي صَحِيحِ مُسْلِمٍ<sup>(٣)</sup>: «أَنَا سَيِّدُ وَلَدِ آدَمَ يَوْمَ الْقِيَامَةِ».</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="arabic-footnotes"><p><sup>(١)</sup> رَوَاهُ النَّسَائِيُّ فِي السُّنَنِ الْكُبْرَىٰ، كِتَابُ عَمَلِ الْيَوْمِ وَاللَّيْلَةِ، مَا يُسْتَحَبُّ مِنَ الْكَلَامِ عِنْدَ الْحَاجَةِ، رَقْمُ (١٠٢٥٥)، مِنْ حَدِيثِ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ.</p>
+<p><sup>(٢)</sup> رَوَاهُ أَحْمَدُ فِي الْمُسْنَدِ، رَقْمُ (٢٢٣٩٥)، مِنْ حَدِيثِ ثَوْبَانَ رَضِيَ اللَّهُ عَنْهُ.</p>
+<p><sup>(٣)</sup> كِتَابُ الْفَضَائِلِ، بَابُ تَفْضِيلِ نَبِيِّنَا صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ عَلَىٰ جَمِيعِ الْخَلَائِقِ، رَقْمُ (٢٢٧٨)، مِنْ حَدِيثِ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ.</p></div>
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٨</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহু মানজুমাতিল বাইকুনি</span>
+                                  <span>٨</span>
+                                </div>
+                          <div class="bangla-text"><div class="verse">
+<p>১- আমি আল্লাহর প্রশংসা এবং মুহাম্মদ (সা.)-এর ওপর দরুদ পাঠের মাধ্যমে শুরু করছি, যিনি প্রেরিত নবিদের মধ্যে শ্রেষ্ঠ।</p>
+<p>২- আর এটি ইলমে হাদিসের বিভিন্ন প্রকারের একটি সংকলন; যার প্রতিটি প্রকার এবং তার সংজ্ঞা (এখানে) বর্ণিত হয়েছে।</p>
+</div>
+<p>আল্লাহ তাআলা তাঁর ওপর রহম করুন, তিনি বলেছেন: (আমি আল্লাহর প্রশংসা দিয়ে শুরু করছি) অর্থাৎ: আমি আমার এই কাব্যগ্রন্থটি মহিয়ান ও গরিয়ান আল্লাহর প্রশংসার মাধ্যমে শুরু করছি। নবি কারিম সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম তাঁর চিঠিপত্র ও ভাষণসমূহ আল্লাহর প্রশংসা ও গুণগান দ্বারা শুরু করতেন। আর যে হাদিসে এসেছে: "প্রত্যেক গুরুত্বপূর্ণ কাজ যা আল্লাহর প্রশংসা দিয়ে শুরু করা হয় না, তা অসম্পূর্ণ"<sup>১</sup>; সেটি একটি দুর্বল হাদিস।</p>
+<p>(মুহাম্মদ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম-এর ওপর দরুদ পাঠরত অবস্থায়) অর্থাৎ: আল্লাহর প্রশংসার পাশাপাশি আমি নবি সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম-এর ওপর দরুদ পাঠ করছি, (যিনি প্রেরিত নবিগণের মধ্যে শ্রেষ্ঠ) এবং তাঁদের সর্বশেষ জন; যেমন তিনি নিজের সম্পর্কে বলেছেন: "আর আমিই নবিগণের সমাপ্তিকারী"<sup>২</sup>। আর তিনি তাঁদের মধ্যে সর্বোত্তম; যেমনটি তিনি (আলাইহিস সালাতু ওয়াস সালাম) সহিহ মুসলিমে<sup>৩</sup> বলেছেন: "কিয়ামতের দিন আমি হব আদম-সন্তানদের সরদার"।</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="bangla-footnotes"><p><sup>১</sup> ইমাম নাসায়ি 'আস-সুনানুল কুবরা' গ্রন্থে (১০২৫٥), 'কিতাবু আমালিল ইয়াওমি ওয়াল লাইলাহ'-এর অধীনে তা বর্ণনা করেছেন।</p>
+<p><sup>২</sup> ইমাম আহমাদ 'আল-মুসনাদ' গ্রন্থে (২২৩৯৫) সাওবান (রা.) থেকে বর্ণনা করেছেন।</p>
+<p><sup>৩</sup> সহিহ মুসলিমের 'কিতাবুল ফাযায়িল', আমাদের নবী (সা.)-কে সমস্ত সৃষ্টির ওপর শ্রেষ্ঠত্ব প্রদানের অধ্যায় (২২৭৮)-এ আবু হুরায়রা (রা.) থেকে বর্ণিত।</p></div>
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٨</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-9" data-page="9" data-printed-page="٩">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 9 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٩</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مُتُونِ طَالِبِ الْعِلْمِ</span>
+                                  <span>٩</span>
+                                </div>
+                          <div class="arabic-text"><p><strong>(وَذِي)</strong> يَعْنِي: هَذِهِ، <strong>(مِنْ أَقْسَامِ الْحَدِيثِ عِدَّهْ)</strong> يَعْنِي: أَذْكُرُ لَكَ فِي هَذِهِ الْمَنْظُومَةِ عِدَّةَ أَقْسَامٍ مِنْ أَقْسَامِ الْحَدِيثِ، وَذَكَرَ رَحِمَهُ اللهُ اثْنَيْنِ وَثَلَاثِينَ (٣٢) قِسْمًا.</p><p><strong>(وَكُلُّ وَاحِدٍ أَتَى وَحَدَّهْ)</strong> يَعْنِي: كُلُّ وَاحِدٍ يَأْتِي حَدُّهُ وَتَعْرِيفُهُ.</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٩</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শরহু মুতূনি ত্বালিবিল ইলম</span>
+                                  <span>٩</span>
+                                </div>
+                          <div class="bangla-text"><p><strong>(وَذِي)</strong> অর্থাৎ: এটি, <strong>(مِنْ أَقْسَامِ الْحَدِيثِ عِدَّهْ)</strong> অর্থাৎ: আমি আপনার নিকট এই কাব্যগ্রন্থে (মানজুমাহ) হাদিসের বেশ কিছু প্রকার বর্ণনা করব; আর তিনি (রহিমাহুল্লাহ) বত্রিশটি (৩২) প্রকার উল্লেখ করেছেন।</p><p><strong>(وَكُلُّ وَاحِدٍ أَتَى وَحَدَّهْ)</strong> অর্থাৎ: প্রত্যেকটি প্রকার আসবে এবং তার সংজ্ঞা ও পরিচয় প্রদান করা হবে।</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٩</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-10" data-page="10" data-printed-page="١٠">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 10 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ١٠</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مَنْظُومَةِ الْبَيْقُونِيِّ</span>
+                                  <span>١٠</span>
+                                </div>
+                          <div class="arabic-text"><div class="verses">
+<div class="verse">٣- أَوَّلُهَا الصَّحِيحُ وَهُوَ مَا اتَّصَلْ &nbsp;&nbsp;&nbsp; إِسْنَادُهُ وَلَمْ يَشُذَّ أَوْ يُعَلْ</div>
+<div class="verse">٤- يَرْوِيهِ عَدْلٌ ضَابِطٌ عَنْ مِثْلِهِ &nbsp;&nbsp;&nbsp; مُعْتَمَدٌ فِي ضَبْطِهِ وَنَقْلِهِ</div>
+<div class="verse">٥- وَالْحَسَنُ الْمَعْرُوفُ طُرُقاً وَغَدَتْ &nbsp;&nbsp;&nbsp; رِجَالُهُ لَا كَالصَّحِيحِ اشْتُهَرَتْ</div>
+<div class="verse">٦- وَكُلُّ مَا عَنْ رُتْبَةِ الْحُسْنِ قَصُرْ &nbsp;&nbsp;&nbsp; فَهُوَ الضَّعِيفُ وَهُوَ أَقْسَاماً كُثُرْ</div>
+</div>
+<p>(أَوَّلُهَا الصَّحِيحُ) بَدَأَ -رَحِمَهُ اللهُ- بِتَعْرِيفِ الْحَدِيثِ الصَّحِيحِ.</p>
+<p>وَالْحَدِيثُ الصَّحِيحُ مَا تَوَفَّرَتْ فِيهِ خَمْسَةُ شُرُوطٍ:</p>
+<p>الشَّرْطُ الْأَوَّلُ: قَالَ: (وَهُوَ مَا اتَّصَلَ إِسْنَادُهُ) يَعْنِي: يَكُونُ إِسْنَادُهُ مُتَّصِلاً مِنْ رَاوِيهِ إِلَى آخِرِهِ؛ يَعْنِي: لَيْسَ فِيهِ انْقِطَاعٌ، وَلَا عَضْلٌ، وَلَا إِرْسَالٌ، وَلَا تَعْلِيقٌ.</p>
+<p>وَالشَّرْطُ الثَّانِي: قَالَ: (وَلَمْ يَشُذَّ) أَيْ: إِذَا سَلِمَ مِنَ الشُّذُوذِ، وَالشَّاذُّ: كَمَا سَيَأْتِي فِي قَوْلِهِ:</p>
+<p>(وَمَا يُخَالِفُ ثِقَةٌ فِيهِ الْمَلَا &nbsp;&nbsp;&nbsp; فَالشَّاذُّ وَالْمَقْلُوبُ قِسْمَانِ تَلَا)</p>
+<p>فَالشَّاذُّ: أَنْ يُخَالِفَ الثِّقَةُ مَنْ هُوَ أَوْثَقُ مِنْهُ.</p>
+<p>وَالشَّرْطُ الثَّالِثُ: (أَوْ يُعَلَّ) يَعْنِي: إِذَا سَلِمَ مِنَ الْعِلَّةِ الْقَادِحَةِ، سَوَاءٌ كَانَتْ ظَاهِرَةً أَمْ بَاطِنَةً، وَسَوَاءٌ فِي الْمَتْنِ أَوِ الْإِسْنَادِ.</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>١٠</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহু মানযুমাতিল বাইকুনি</span>
+                                  <span>١٠</span>
+                                </div>
+                          <div class="bangla-text"><div class="verses">
+<div class="verse">৩- এগুলোর প্রথমটি হলো ‘সহীহ’ আর তা হলো যার সনদ নিরবচ্ছিন্ন হয় এবং যা ‘শায’ (বিচ্যুতির শিকার) বা ‘মু’আল্লাল’ (ত্রুটিযুক্ত) হয় না।</div>
+<div class="verse">৪- তার বর্ণনা করেন একজন ‘আদল’ (ন্যায়পরায়ণ) ও ‘দাবিত’ (নির্ভুলভাবে সংরক্ষণকারী) রাবী তাঁর মতো রাবীর কাছ থেকে, যিনি তাঁর হিফয ও বর্ণনায় নির্ভরযোগ্য।</div>
+<div class="verse">৫- আর ‘হাসান’ হলো যার বর্ণনাসূত্র সুবিদিত, অথচ তার রাবীগণ প্রসিদ্ধির দিক থেকে ‘সহীহ’ হাদীসের রাবীদের স্তরের নয়।</div>
+<div class="verse">৬- আর যা কিছু হাসান-এর স্তর হতে নিচে পড়ে যায়, তাই ‘যঈফ’; আর এর অনেক প্রকার রয়েছে।</div>
+</div>
+<p>(أَوَّلُهَا الصَّحِيحُ - প্রথমটি সহীহ): গ্রন্থকার রহ. সহীহ হাদীসের সংজ্ঞা প্রদানের মাধ্যমে কিতাব শুরু করেছেন।</p>
+<p>সহীহ হাদীস হলো যাতে পাঁচটি শর্ত বিদ্যমান থাকে:</p>
+<p>প্রথম শর্ত: তিনি বলেছেন: (وَهُوَ مَا اتَّصَلَ إِسْنَادُهُ - যার সনদ নিরবচ্ছিন্ন হয়): অর্থাৎ হাদীসটির সনদ রাবী থেকে নিয়ে শেষ পর্যন্ত নিরবচ্ছিন্ন হতে হবে; অর্থাৎ এতে ইনকিতা (বিচ্ছিন্নতা), মু’দাল (পরপর দুইজন বর্ণনাকারী বাদ পড়া), ইরসাল (তাবেয়ী সরাসরি রাসূল থেকে বর্ণনা করা) বা তালীক (সনদের শুরু থেকে এক বা একাধিক বর্ণনাকারী বাদ পড়া) থাকবে না।</p>
+<p>দ্বিতীয় শর্ত: তিনি বলেছেন: (وَلَمْ يَشُذَّ - এবং যা ‘শায’ হয় না): অর্থাৎ যখন হাদীসটি ‘শায’ হওয়া থেকে মুক্ত থাকে। ‘শায’ হলো - যেমন সামনে তাঁর এই উক্তিতে আসবে:</p>
+<p>(বিশ্বস্ত বর্ণনাকারী যেখানে একদল বর্ণনাকারীর বিরোধিতা করে, সেখানে ‘শায’ ও ‘মাকলুব’ নামক দুটি প্রকার বর্ণনা করা হয়েছে।)</p>
+<p>সুতরাং ‘শায’ হলো: একজন বিশ্বস্ত বর্ণনাকারী তার চেয়ে অধিকতর নির্ভরযোগ্য কারও বিরোধিতা করা।</p>
+<p>তৃতীয় শর্ত: (أَوْ يُعَلَّ - বা ত্রুটিযুক্ত হয় না): অর্থাৎ যখন হাদীসটি ‘ইল্লাতে কাদিহাহ’ (অগ্রহণযোগ্য গোপন ত্রুটি) থেকে মুক্ত থাকে; চাই তা প্রকাশ্য ত্রুটি হোক বা গোপন, আর তা মতন (মূল পাঠ) বা সনদ (বর্ণনাসূত্র) যেখানেই হোক না কেন।</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>١٠</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-11" data-page="11" data-printed-page="١١">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 11 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ١١</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مُتُونِ طَالِبِ الْعِلْمِ</span>
+                                  <span>١١</span>
+                                </div>
+                          <div class="arabic-text"><p>وَالشَّرْطُ الرَّابِعُ: قَالَ: (<strong>يَرْوِيهِ عَدْلٌ</strong>) فَيُخْرِجُ الْفَاسِقَ، فَيُشْتَرَطُ الْعَدْلُ فِي الرَّاوِي، وَعَدَالَتُهُ تَكُونُ ظَاهِرَةً وَبَاطِنَةً.</p><p>وَالشَّرْطُ الْخَامِسُ: قَالَ: (<strong>ضَابِطٌ</strong>) يَعْنِي: قَوِيُّ الْحِفْظِ، سَوَاءٌ ضَبْطُهُ مِنْ صَدْرِهِ - مِنْ حِفْظِهِ -، أَوْ مِنْ كِتَابِهِ.</p><p>ثُمَّ قَالَ: (<strong>عَنْ مِثْلِهِ</strong>) يَعْنِي: يَكُونُ كُلُّ طَبَقَةٍ مِنْ طَبَقَاتِ السَّنَدِ رِجَالُهَا عُدُولٌ.</p><p>ثُمَّ لِلتَّأْكِيدِ قَالَ: (<strong>مُعْتَمَدٌ فِي ضَبْطِهِ وَنَقْلِهِ</strong>) يَعْنِي: لَا اخْتِلَافَ فِي ضَبْطِهِ، بَلْ هُوَ مُتْقِنُ الضَّبْطِ.</p><p>فَهَذَا تَعْرِيفُ الْحَدِيثِ الصَّحِيحِ، ثُمَّ بَعْدَ ذَلِكَ سَيَذْكُرُ تَعْرِيفَ الْحَدِيثِ الْحَسَنِ.</p><p>وَأَصْلُ تَقْسِيمِ الْحَدِيثِ إِلَى قِسْمَيْنِ: إِمَّا صَحِيحٌ وَإِمَّا ضَعِيفٌ.</p><p>وَالْحَدِيثُ الْحَسَنُ مِنْ أَقْسَامِ الْحَدِيثِ الصَّحِيحِ؛ يَعْنِي: يُؤْخَذُ بِهِ وَيُعْمَلُ بِهِ، وَجَعَلَ الْعُلَمَاءُ الْحَسَنَ نَوْعًا ثَالِثًا وَإِنْ كَانَ مُلْحَقًا بِالْحَدِيثِ الصَّحِيحِ؛ لِبَيَانِ أَنَّهُ قَصُرَ عَنْ رُتْبَةِ الْحَدِيثِ الصَّحِيحِ، لِذَلِكَ تَعْرِيفُ الْحَدِيثِ الْحَسَنِ هُوَ نَفْسُهُ تَعْرِيفُ الْحَدِيثِ الصَّحِيحِ إِلَّا قَوْلَهُ: (<strong>عَدْلٌ ضَابِطٌ</strong>) فَتَبَدَّلَ إِلَى: «عَدْلٌ خَفِيفُ الضَّبْطِ».</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>١١</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহু মুতুন ত্বলিবিল ইলম (জ্ঞানান্বেষীর পাঠ্যমালার ব্যাখ্যা)</span>
+                                  <span>١١</span>
+                                </div>
+                          <div class="bangla-text"><p>চতুর্থ শর্ত: তিনি বলেছেন: (<strong>একজন ন্যায়পরায়ণ ব্যক্তি এটি বর্ণনা করবেন</strong>)। এর মাধ্যমে ফাসেক (পাপাচারী) ব্যক্তি বাদ পড়ে যায়। সুতরাং বর্ণনাকারীর (রাবীর) মধ্যে ‘আদল’ বা ন্যায়পরায়ণতা থাকা শর্ত; আর তার এই ন্যায়পরায়ণতা প্রকাশ্য ও অপ্রকাশ্য—উভয়ভাবেই বিদ্যমান থাকতে হবে।</p><p>পঞ্চম শর্ত: তিনি বলেছেন: (<strong>সুসংরক্ষণকারী/যাবিত</strong>)। অর্থাৎ: যার মুখস্থ শক্তি অত্যন্ত প্রখর, চাই তা তার স্মৃতিশক্তির মাধ্যমে হোক—অর্থাৎ তার মুখস্থ থেকে—কিংবা তার পাণ্ডুলিপি বা কিতাব সংরক্ষণের মাধ্যমে হোক।</p><p>অতঃপর তিনি বলেন: (<strong>তারই অনুরূপ ন্যায়পরায়ণ ব্যক্তির নিকট থেকে</strong>)। অর্থাৎ: সনদের প্রতিটি স্তরের বর্ণনাকারীরাই যেন ন্যায়পরায়ণ ব্যক্তি হন।</p><p>এরপর বিষয়টি আরও সুনিশ্চিত করার জন্য তিনি বলেন: (<strong>যার স্মৃতিশক্তি ও বর্ণনার ওপর নির্ভর করা যায়</strong>)। অর্থাৎ: তার বর্ণনার নির্ভুলতায় কোনো বৈসাদৃশ্য নেই, বরং তিনি অত্যন্ত নিখুঁতভাবে হাদীস সংরক্ষণকারী।</p><p>এটি হলো ‘সহীহ’ হাদীসের সংজ্ঞা। এর পরপরই তিনি ‘হাসান’ হাদীসের সংজ্ঞা প্রদান করবেন।</p><p>হাদীসের মূল বিভাজন মূলত দুই প্রকার: হয় সহীহ, নতুবা যঈফ (দুর্বল)।</p><p>আর হাসান হাদীস মূলত সহীহ হাদীসেরই প্রকারভেদসমূহের একটি; অর্থাৎ: এটি গ্রহণযোগ্য এবং এর ওপর আমল করা হয়। তবে ওলামায়ে কেরাম ‘হাসান’কে স্বতন্ত্র তৃতীয় একটি প্রকার হিসেবে গণ্য করেছেন—যদিও এটি মূলগতভাবে সহীহ হাদীসের সাথেই সম্পৃক্ত—যাতে এটি স্পষ্টভাবে প্রকাশ পায় যে, এর মান সহীহ হাদীসের স্তরের তুলনায় কিছুটা কম। এই কারণেই, হাসান হাদীসের সংজ্ঞা মূলত সহীহ হাদীসের সংজ্ঞার মতোই, কেবল (<strong>عَدْلٌ ضَابِطٌ</strong>) ‘ন্যায়পরায়ণ পূর্ণ স্মৃতিশক্তিসম্পন্ন’ কথাটির স্থলে তা পরিবর্তিত হয়ে (عَدْلٌ خَفِيفُ الضَّبْطِ) ‘ন্যায়পরায়ণ সামান্য শিথিল স্মৃতিশক্তিসম্পন্ন’ হবে।</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>١١</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-12" data-page="12" data-printed-page="١٢">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 12 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ١٢</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مَنْظُومَةِ الْبَيْقُونِيِّ</span>
+                                  <span>١٢</span>
+                                </div>
+                          <div class="arabic-text"><p>لِذَلِكَ قَالَ: (<strong>وَالْحَسَنُ الْمَعْرُوفُ طُرُقاً</strong>) يَعْنِي: تَعَدَّدَتْ طُرُقُهُ،</p><p>(<strong>وَغَدَتْ</strong>) أَيْ: وَأَصْبَحَتْ، (<strong>رِجَالُهُ لَا كَالصَّحِيحِ اشْتَهَرَتْ</strong>) يَعْنِي: رِجَالُهُ لَيْسُوا كَوَصْفِ رِجَالِ الْحَدِيثِ الصَّحِيحِ، بَلْ ضَبْطُهُمْ - كَالْحِفْظِ أَوِ الْإِتْقَانِ أَوِ الْكِتَابَةِ - أَخَفُّ مِنَ الْحَدِيثِ الصَّحِيحِ، وَلَمْ يَصِلُوا إِلَى رُتْبَةِ الضَّعْفِ.</p><p>ثُمَّ بَعْدَ ذَلِكَ ذَكَرَ رَحِمَهُ اللهُ أَنَّ كُلَّ سَنَدٍ رِجَالُهُ أَخَفُّ مِنَ الضَّبْطِ، وَمِنْ بَابِ أَوْلَى لَمْ يَكُونُوا مُتْقِنِينَ؛ فَهُوَ مِنْ أَقْسَامِ الْحَدِيثِ الضَّعِيفِ.</p><p>لِذَا قَالَ: (<strong>وَكُلُّ مَا عَنْ رُتْبَةِ الْحُسْنِ قَصُرْ</strong>) يَعْنِي: رُوَاتُهُ ضَبْطُهُمْ ضَعِيفٌ، أَوْ فِيهِ عِلَّةٌ قَادِحَةٌ فِي سَنَدٍ، أَوْ مَتْنٍ، أَوْ فِيهِ شُذُوذٌ، أَوْ لَمْ يَتَّصِلْ إِسْنَادُهُ، فَإِذَا اخْتَلَّتِ الشُّرُوطُ الْخَمْسَةُ الَّتِي فِي الْحَدِيثِ الصَّحِيحِ: فَيَكُونُ الْحَدِيثُ ضَعِيفاً.</p><p>(<strong>فَهُوَ الضَّعِيفُ وَهُوَ أَقْسَاماً كَثُرْ</strong>) فَأَنْوَاعُ الْحَدِيثِ الضَّعِيفِ كَثِيرَةٌ، فَمِنْهُ الشَّاذُّ، وَمِنْهُ الْمَعْلُولُ، وَمِنْهُ الْمُنْقَطِعُ، وَمِنْهُ الْمُعْضَلُ، وَمِنْهُ الْحَدِيثُ الْمُرْسَلُ، وَهَكَذَا.</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>١٢</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহু মানযূমাতিল বাইকুনী</span>
+                                  <span>١٢</span>
+                                </div>
+                          <div class="bangla-text"><p>এজন্যই তিনি বলেছেন: (<strong>وَالْحَسَنُ الْمَعْرُوفُ طُرُقاً</strong>) অর্থাৎ: যার সনদগুলো একাধিক বা বহুবিধ।</p><p>(<strong>وَغَدَتْ</strong>) অর্থাৎ: এবং হয়ে গেল, (<strong>رِجَالُهُ لَا كَالصَّحِيحِ اشْتَهَرَتْ</strong>) অর্থাৎ: এর বর্ণনাকারীরা সহীহ হাদীসের বর্ণনাকারীদের গুণসম্পন্ন নন; বরং তাদের 'যবত' (স্মরণশক্তি বা নির্ভুলতা সংরক্ষণের ক্ষমতা) - যেমন মুখস্থ রাখা, আত্মস্থ করা কিংবা লেখনী - সহীহ হাদীসের বর্ণনাকারীদের চেয়ে কিছুটা হালকা বা কম, তবে তারা 'যয়ীফ' (দুর্বল) স্তরে পৌঁছাননি।</p><p>অতঃপর তিনি (রহিমাহুল্লাহ) উল্লেখ করেছেন যে, প্রতিটি এমন সনদ যার বর্ণনাকারীরা স্মৃতিরক্ষায় কিছুটা দুর্বল, এবং স্বাভাবিকভাবেই তারা পূর্ণ পারদর্শী নন; তা যয়ীফ হাদীসের প্রকারভেদের অন্তর্ভুক্ত।</p><p>সেজন্যই তিনি বলেছেন: (<strong>وَكُلُّ مَا عَنْ رُتْبَةِ الْحُسْنِ قَصُرْ</strong>) অর্থাৎ: যার বর্ণনাকারীদের 'যবত' বা সংরক্ষণ ক্ষমতা দুর্বল, অথবা যার সনদ কিংবা মতনে কোনো ক্ষতিকারক দোষ (ইল্লাত) আছে, কিংবা তাতে শযূয (অসঙ্গতি) বিদ্যমান, অথবা যার সনদ অবিচ্ছিন্ন নয়। যখন সহীহ হাদীসের জন্য নির্ধারিত পাঁচটি শর্তের কোনোটি বিঘ্নিত হয়, তখন সেই হাদীসটি 'যয়ীফ' (দুর্বল) হয়ে পড়ে।</p><p>(<strong>فَهُوَ الضَّعِيفُ وَهُوَ أَقْسَاماً كَثُرْ</strong>) সুতরাং যয়ীফ হাদীসের প্রকারভেদ অনেক। এর মধ্যে রয়েছে: শায, মা’লূল, মুনকাতি‘, মু'দাল, মুরসাল হাদীস ইত্যাদি।</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>١٢</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-13" data-page="13" data-printed-page="١٣">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 13 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ١٣</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مُتُونِ طَالِبِ الْعِلْمِ</span>
+                                  <span>١٣</span>
+                                </div>
+                          <div class="arabic-text"><p>وَلِهَذَا قَالَ: (وَهُوَ أَقْسَامًا كَثُرْ) وَسَيَذْكُرُهَا، بَلْ عَدَّ بَعْضُهُمْ<sup>(١)</sup> مِنْ أَقْسَامِ الْحَدِيثِ الضَّعِيفِ أَكْثَرَ مِنْ ثَلَاثِ مِئَةِ (٣٠٠) نَوْعٍ.</p><p>ثُمَّ قَالَ بَعْضُهُمْ<sup>(٢)</sup>: «وَلَا طَائِلَ لِتِعْدَادِ ذِكْرِهَا، وَإِنَّمَا يُقْتَصَرُ عَلَى الْمَشْهُودِ مِنْهَا».</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="arabic-footnotes"><p><sup>(١)</sup> التَّقْرِيرَاتُ السَّنِيَّةُ شَرْحُ الْمَنْظُومَةِ الْبَيْقُونِيَّةِ (ص ١٧).</p><p><sup>(٢)</sup> وَهُوَ حَسَنُ الْمَشَّاطِ الْمَالِكِيُّ. التَّقْرِيرَاتُ السَّنِيَّةُ شَرْحُ الْمَنْظُومَةِ الْبَيْقُونِيَّةِ (ص ١٧).</p></div>
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>١٣</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শরহু মুতুনি ত্বালিবিল ইলম</span>
+                                  <span>١٣</span>
+                                </div>
+                          <div class="bangla-text"><p>এই কারণেই তিনি বলেছেন: (আর তা নানা প্রকারে অনেক), এবং অচিরেই তিনি সেগুলো উল্লেখ করবেন। বরং তাঁদের কেউ কেউ<sup>১</sup> দুর্বল হাদীসের প্রকারভেদ হিসেবে তিনশ (৩০০) এরও বেশি প্রকার গণনা করেছেন।</p><p>অতঃপর তাঁদের কেউ কেউ<sup>২</sup> বলেছেন: "সেগুলো গণনা করার মাঝে কোনো ফায়দা নেই, বরং এগুলোর মধ্যে যা সুপরিচিত সেগুলোর ওপরই সীমাবদ্ধ থাকা হবে।"</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="bangla-footnotes"><p><sup>১</sup> আত-তাকরীরাতুস সানিয়্যাহ শারহুল মানযূমাতিল বাইকুনিয়্যাহ (পৃ. ১৭)।</p><p><sup>২</sup> তিনি হলেন হাসান আল-মাশশাত আল-মালিকী। আত-তাকরীরাতুস সানিয়্যাহ শারহুল মানযূমাতিল বাইকুনিয়্যাহ (পৃ. ১৭)।</p></div>
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>١٣</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-14" data-page="14" data-printed-page="١٤">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 14 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ١٤</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مَنْظُومَةِ الْبَيْقُونِيِّ</span>
+                                  <span>١٤</span>
+                                </div>
+                          <div class="arabic-text"><div class="verse">
+<p>٧- وَمَا أُضِيفَ لِلنَّبِيِّ الْمَرْفُوعُ ... وَمَا لِتَابِعٍ هُوَ الْمَقْطُوعُ</p>
+<p>٨- وَالْمُسْنَدُ الْمُتَّصِلُ الْإِسْنَادِ مِنْ ... رَاوِيهِ حَتَّى الْمُصْطَفَى وَلَمْ يَبِنْ</p>
+<p>٩- وَمَا بِسَمْعِ كُلِّ رَاوٍ يَتَّصِلْ ... إِسْنَادُهُ لِلْمُصْطَفَى فَالْمُتَّصِلْ</p>
+</div>
+<p>الْآنَ يُعَرِّفُ الْحَدِيثَ الْمَرْفُوعَ - سَوَاءٌ كَانَ صَحِيحاً أَمْ ضَعِيفاً -</p>
+<p>قَالَ: (وَمَا أُضِيفَ لِلنَّبِيِّ الْمَرْفُوعُ) أَيْ: كُلُّ مَا أُضِيفَ لِلنَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ مِنْ قَوْلٍ أَوْ فِعْلٍ أَوْ تَقْرِيرٍ؛ نَقُولُ: هَذَا مَرْفُوعٌ لِلنَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، ثُمَّ نَنْظُرُ بَعْدَ ذَلِكَ لِصِحَّتِهِ، هَلْ هُوَ صَحِيحٌ أَمْ ضَعِيفٌ.</p>
+<p>ثُمَّ يُعَرِّفُ الْحَدِيثَ الْمَقْطُوعَ، فَقَالَ: (وَمَا لِتَابِعٍ هُوَ الْمَقْطُوعُ)</p>
+<p>أَيْ: هُوَ الَّذِي أُضِيفَ لِلتَّابِعِيِّ؛ يَعْنِي: مَا كَانَ مِنْ قَوْلِ التَّابِعِيِّ؛ كَسَعِيدِ ابْنِ الْمُسَيَّبِ<sup>(١)</sup> أَوْ مُحَمَّدِ بْنِ سِيرِينَ<sup>(٢)</sup>، فَكُلُّ مَا أُضِيفَ لِلتَّابِعِيِّ، فَلَا</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="arabic-footnotes"><p><sup>(١)</sup> هُوَ: أَبُو مُحَمَّدٍ سَعِيدُ بْنُ الْمُسَيَّبِ ابْنِ حَزْنِ بْنِ أَبِي وَهْبِ بْنِ عَمْرِو بْنِ عَائِذِ بْنِ عِمْرَانَ ابْنِ مَخْزُومِ بْنِ يَقَظَةَ، الْقُرَشِيُّ الْمَخْزُومِيُّ. وُلِدَ (سَنَةَ ١٥ هـ)، وَتُوُفِّيَ سَنَةَ (٩٤ هـ). سِيَرُ أَعْلَامِ النُّبَلَاءِ لِلذَّهَبِيِّ (٤/ ٢١٧).</p>
+<p><sup>(٢)</sup> هُوَ: أَبُو بَكْرٍ مُحَمَّدُ بْنُ سِيرِينَ أَبُو بَكْرٍ الْأَنْصَارِيُّ، وُلِدَ لِسَنَتَيْنِ بَقِيَتَا مِنْ خِلَافَةِ عُثْمَانَ، وَتُوُفِّيَ سَنَةَ (١١٠ هـ). سِيَرُ أَعْلَامِ النُّبَلَاءِ لِلذَّهَبِيِّ (٤/ ٦٠٦).</p></div>
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>١٤</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">মানজুমাহ আল-বাইকুনিয়্যাহ-র ব্যাখ্যা</span>
+                                  <span>١٤</span>
+                                </div>
+                          <div class="bangla-text"><div class="verse">
+<p>৭. যা কিছু নবীর দিকে সম্বন্ধিত করা হয় তা ‘মারফূ’ (Marfu’); আর যা কিছু তাবিঈর দিকে সম্বন্ধিত করা হয় তা ‘মাকতূ’ (Maqtu’)।</p>
+<p>৮. আর ‘মুসনাদ’ (Musnad) হলো ঐ হাদীস যার সনদ মুস্তফা (সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম) পর্যন্ত এর রাবী থেকে অবিচ্ছিন্নভাবে পৌঁছেছে এবং তা ছিন্ন হয়নি।</p>
+<p>৯. আর যা প্রত্যেক রাবীর সরাসরি শ্রবণের মাধ্যমে মুস্তফা (সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম) পর্যন্ত তাঁর সনদ যুক্ত হয়, তাই ‘মুত্তাসিল’ (Muttasil)।</p>
+</div>
+<p>এখন তিনি মারফূ হাদীসের সংজ্ঞা দিচ্ছেন — চাই তা সহীহ হোক বা যয়ীফ (দুর্বল) হোক —</p>
+<p>তিনি বলেছেন: (وَمَا أُضِيفَ لِلنَّبِيِّ الْمَرْفُوعُ) অর্থাৎ: যা কিছু নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম-এর দিকে সম্বন্ধিত করা হয় — চাই তা তাঁর কোনো কথা, কাজ বা মৌনসম্মতি হোক; আমরা বলব: এটি নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম-এর প্রতি ‘মারফূ’। এরপর আমরা এর বিশুদ্ধতার বিষয়টি বিবেচনা করব যে, এটি সহীহ নাকি যয়ীফ।</p>
+<p>অতঃপর তিনি মাকতূ হাদীসের সংজ্ঞা দিয়ে বলেছেন: (وَمَا لِتَابِعٍ هُوَ الْمَقْطُوعُ)</p>
+<p>অর্থাৎ: যা তাবিঈর দিকে সম্বন্ধিত করা হয়; মানে: যা তাবিঈর বক্তব্য থেকে উৎসারিত; যেমন সাঈদ ইবনুল মুসাইয়্যিব<sup>১</sup> বা মুহাম্মদ ইবনে সীরীন<sup>২</sup>-এর বক্তব্য। সুতরাং যা কিছুই তাবিঈর দিকে সম্বন্ধিত করা হয়, তাকে...</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="bangla-footnotes"><p><sup>১</sup> তিনি হলেন: আবু মুহাম্মদ সাঈদ ইবনুল মুসাইয়্যিব ইবনে হাযন ইবনে আবি ওয়াহাব ইবনে আমর ইবনে আয়িয ইবনে ইমরান ইবনে মাখযুম ইবনে ইয়াকাজা, আল-কুরাশী আল-মাখযুমী। তিনি (১৫ হিজরিতে) জন্মগ্রহণ করেন এবং (৯৪ হিজরিতে) ইন্তেকাল করেন। সিয়ারু আ’লামিন নুবালা লিয-যাহাবী (৪/ ২১৭)।</p>
+<p><sup>২</sup> তিনি হলেন: আবু বকর মুহাম্মদ ইবনে সীরীন আবু বকর আল-আনসারী। উসমান (রাযি.)-এর খিলাফতের অবশিষ্ট শেষ দুই বছরে তিনি জন্মগ্রহণ করেন এবং (১১০ হিজরিতে) ইন্তেকাল করেন। সিয়ারু আ’লামিন নুবালা লিয-যাহাবী (৪/ ৬০৬)।</p></div>
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>١٤</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-15" data-page="15" data-printed-page="١٥">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 15 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ١٥</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مُتُونِ طَالِبِ الْعِلْمِ</span>
+                                  <span>١٥</span>
+                                </div>
+                          <div class="arabic-text"><p>نَقُولُ عَنْهُ أَنَّهُ مَرْفُوعٌ، وَلَا نَقُولُ عَنْهُ مَوْقُوفٌ؛ بَلْ نَقُولُ عَنْهُ أَنَّهُ مَقْطُوعٌ، وَلَا نَنْظُرُ لِصِحَّتِهِ مِنْ ضَعْفِهِ.</p><p>ثُمَّ قَالَ:</p><div class="verse">وَالْمُسْنَدُ الْمُتَّصِلُ الْإِسْنَادِ مِنْ ... رَاوِيهِ حَتَّى الْمُصْطَفَى وَلَمْ يَبِنْ</div><p>يُبَيِّنُ هُنَا تَعْرِيفَ الْحَدِيثِ الْمُسْنَدِ، وَالْحَدِيثُ الْمُسْنَدُ: هُوَ الْمُتَّصِلُ الْإِسْنَادِ، يَعْنِي: لَيْسَ فِيهِ انْقِطَاعٌ مِنْ رَاوِيهِ إِلَى النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، فَإِذَا كَانَ الْحَدِيثُ تَامّاً فِي عَدَمِ الِانْقِطَاعِ أَوِ الْعَضَلِ؛ فَإِنَّهُ يُسَمَّى حَدِيثاً مُسْنَدًا.</p><p>وَقَوْلُهُ: (وَلَمْ يَبِنْ) يَعْنِي: وَلَمْ يَنْقَطِعْ، فَإِنْ كَانَ مُنْقَطِعاً فَلَا نُسَمِّيهِ حَدِيثاً مُسْنَدًا؛ وَإِنَّمَا مُنْقَطِعاً، مِثْلُ: لَوْ سَقَطَ التَّابِعِيُّ، أَوْ سَقَطَ الصَّحَابِيُّ أَوْ سَقَطَ شَيْخُ الرَّاوِي وَهَكَذَا.</p><p>ثُمَّ رَحِمَهُ اللهُ يُعَرِّفُ الْحَدِيثَ الْمُتَّصِلَ، فَقَالَ:</p><div class="verse">وَمَا بِسَمْعِ كُلِّ رَاوٍ يَتَّصِلْ ... إِسْنَادُهُ لِلْمُصْطَفَى فَالْمُتَّصِلْ</div><p>فَالْحَدِيثُ الْمُتَّصِلُ هُوَ: مَا اتَّصَلَ إِسْنَادُهُ مِنْ أَوَّلِهِ إِلَى آخِرِهِ، وَلَمْ يَنْقَطِعْ فِيهِ شَيْءٌ مِنْ ذَلِكَ.</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>١٥</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">তালেবে ইলমের জন্য মাতনসমূহের ব্যাখ্যা</span>
+                                  <span>١٥</span>
+                                </div>
+                          <div class="bangla-text"><p>আমরা একে 'মারফূ' বলবো না এবং 'মাওকৃষ্ণফ'ও বলবো না; বরং আমরা একে 'মাকতু' বলবো। এবং আমরা এর বিশুদ্ধতা বা দুর্বলতার দিকে ভ্রুক্ষেপ করবো না।</p><p>অতঃপর তিনি (লেখক) বলেন:</p><div class="verse">আর ‘মুসনাদ’ হলো যার সনদ তার বর্ণনাকারী থেকে ... আল্লাহর রাসূল ﷺ পর্যন্ত অবিচ্ছিন্ন এবং তা বিচ্ছিন্ন হয়নি।</div><p>এখানে তিনি ‘মুসনাদ’ হাদীসের সংজ্ঞা বর্ণনা করছেন। মুসনাদ হাদীস হলো: যার সনদ অবিচ্ছিন্ন (মুত্তাসিল), অর্থাৎ: এর বর্ণনাকারী থেকে শুরু করে নবী সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম পর্যন্ত সনদে কোনো বিচ্ছিন্নতা নেই। সুতরাং হাদীসটি যদি বিচ্ছিন্নতা বা 'আদল' (সনদের মাঝখান থেকে একাধিক বর্ণনাকারী বাদ পড়া) থেকে সম্পূর্ণ মুক্ত হয়, তবে তাকে 'মুসনাদ' হাদীস বলা হয়।</p><p>আর তাঁর উক্তি: (وَلَمْ يَبِنْ) অর্থাৎ: বিচ্ছিন্ন হয়নি। সুতরাং যদি তা বিচ্ছিন্ন (মুনকাতি‘) হয়, তবে আমরা তাকে মুসনাদ হাদীস বলবো না; বরং তাকে মুনকাতি‘ বলা হবে। যেমন: যদি কোনো তাবিঈ বাদ পড়েন, অথবা সাহাবী বাদ পড়েন, অথবা বর্ণনাকারীর উস্তাদ বাদ পড়েন, ইত্যাদি।</p><p>অতঃপর আল্লাহ তাঁকে রহম করুন, তিনি ‘মুত্তাসিল’ হাদীসের সংজ্ঞা দিতে গিয়ে বলেন:</p><div class="verse">যার প্রতিটি বর্ণনাকারীর শ্রবণের মাধ্যমে সনদ ... মুস্তফা (নবী ﷺ) পর্যন্ত অবিচ্ছিন্ন হয়, তাই ‘মুত্তাসিল’।</div><p>সুতরাং ‘মুত্তাসিল’ হাদীস হলো: যার সনদ শুরু থেকে শেষ পর্যন্ত অবিচ্ছিন্ন এবং এর মধ্যে কোনো অংশই বিচ্ছিন্ন হয়নি।</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>١٥</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-16" data-page="16" data-printed-page="١٦">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 16 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ١٦</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مَنْظُومَةِ الْبَيْقُونِيِّ</span>
+                                  <span>١٦</span>
+                                </div>
+                          <div class="arabic-text"><p>وَالْفَرْقُ بَيْنَ الْمُسْنَدِ وَالْمُتَّصِلِ هُوَ: أَنَّ الْمُسْنَدَ يُشْتَرَطُ فِيهِ أَنْ يَصِلَ إِلَى النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، وَالْمُتَّصِلَ لَا يُشْتَرَطُ فِيهِ هَذَا الشَّرْطُ، فَقَدْ يَصِلُ إِلَى الصَّحَابِيِّ أَوْ لِغَيْرِ الصَّحَابِيِّ.</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>١٦</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহু মানজুমাতিল বাইকুনি</span>
+                                  <span>١٦</span>
+                                </div>
+                          <div class="bangla-text"><p>মুসনাদ এবং মুত্তাসিল-এর মধ্যে পার্থক্য হলো এই যে: মুসনাদের ক্ষেত্রে শর্ত হলো সেটি নবী সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম পর্যন্ত পৌঁছাতে হবে। পক্ষান্তরে মুত্তাসিলের ক্ষেত্রে এই শর্তটি করা হয় না; বরং তা সাহাবী পর্যন্ত অথবা সাহাবী ব্যতীত অন্য কারোর (তাবেয়ী ইত্যাদি) পর্যন্তও পৌঁছাতে পারে।</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>١٦</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-17" data-page="17" data-printed-page="١٧">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 17 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ١٧</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مُتُونِ طَالِبِ الْعِلْمِ</span>
+                                  <span>١٧</span>
+                                </div>
+                          <div class="arabic-text"><div class="verse">
+<p>١٠ - مُسَلْسَلٌ قُلْ مَا عَلَىٰ وَصْفٍ أَتَىٰ ... مِثْلُ أَمَا وَاللَّهِ أَنْبَانِي الْفَتَىٰ</p>
+<p>١١ - كَذَاكَ قَدْ حَدَّثَنِيهِ قَائِمَا ... أَوْ بَعْدَ أَنْ حَدَّثَنِي تَبَسَّمَا</p>
+<p>١٢ - عَزِيزٌ مَرْوِي اثْنَيْنِ أَوْ ثَلَاثَهْ ... مَشْهُورُ مَرْوِي فَوْقَ مَا ثَلَاثَهْ</p>
+<p>١٣ - مُعَنْعَنٌ كَعَنْ سَعِيدٍ عَنْ كَرَمْ ... وَمُبْهَمٌ مَا فِيهِ رَاوٍ لَمْ يُسَمْ</p>
+</div>
+<p>قَالَ رَحِمَهُ اللهُ: (<strong>مُسَلْسَلٌ</strong>) يَذْكُرُ هُنَا تَعْرِيفَ الْحَدِيثِ الْمُسَلْسَلِ، وَالْحَدِيثُ الْمُسَلْسَلُ: أَنْ يَصِفَ الرَّاوِي مَا رَآهُ أَوْ سَمِعَهُ مِنَ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، ثُمَّ يَفْعَلُ الرَّاوِي هَذِهِ الصِّفَةَ لِمَنْ بَعْدَهُ، وَمَنْ بَعْدَهُ يَنْقُلُهَا لِمَنْ بَعْدَهُ وَهَكَذَا.</p>
+<p>لِذَا قَالَ: (<strong>مُسَلْسَلٌ قُلْ مَا عَلَىٰ وَصْفٍ أَتَىٰ</strong>) يَعْنِي: عَلَى الْوَصْفِ الَّذِي ذَكَرَهُ الرَّاوِي، مِثْلُ: النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ لَمَّا قَالَ إِنَّهُ كَانَ سَمِيعًا بَصِيرًا وَضَعَ النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ إِبْهَامَهُ عَلَى أُذُنَيْهِ وَالسَّبَّابَةَ...</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>١٧</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহু মুতুন ত্বলিবিল ইলম (ইলম অন্বেষণকারীর পাঠ্যসমূহের ব্যাখ্যা)</span>
+                                  <span>١٧</span>
+                                </div>
+                          <div class="bangla-text"><div class="verse">
+<p>১০. ‘মুসালসাল’ হলো সেই হাদীস যা বিশেষ কোনো গুণ বা অবস্থার ওপর ভিত্তি করে বর্ণিত হয়; যেমন- (বর্ণনাকারী বলল) আল্লাহর শপথ! সেই যুবক আমাকে সংবাদ দিয়েছেন।</p>
+<p>১১. তদ্রূপ ‘তিনি দাঁড়িয়ে আমার কাছে বর্ণনা করেছেন’ কিংবা ‘আমার নিকট হাদীস বর্ণনা শেষে তিনি মুচকি হাসলেন’।</p>
+<p>১২. ‘আযীয’ হলো তা যা দুজন বা তিনজন বর্ণনা করেছেন, আর ‘মাশহুর’ হলো তা যা তিনজনের অধিক ব্যক্তি বর্ণনা করেছেন।</p>
+<p>১৩. ‘মুআনআন’ হলো যেমন- সাঈদ হতে, তিনি করম হতে; আর ‘মুবহাম’ হলো সেই হাদীস যাতে কোনো রাবীর (বর্ণনাকারীর) নাম উল্লেখ করা হয়নি।</p>
+</div>
+<p>তিনি (রহিমাহুল্লাহ) বলেন: (<strong>মুসালসাল</strong>) তিনি এখানে মুসালসাল হাদীসের সংজ্ঞা বর্ণনা করছেন। আর মুসালসাল হাদীস হলো: বর্ণনাকারী নবী করীম সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম থেকে যা দেখেছেন বা শুনেছেন সেই অবস্থার বর্ণনা দেবেন, অতঃপর বর্ণনাকারী পরবর্তী স্তরের বর্ণনাকারীর কাছেও সেই একই অবস্থা বা ভঙ্গি প্রকাশ করবেন, এবং তার পরবর্তী জনও তার পরবর্তী জনের কাছে একইভাবে তা বর্ণনা করবেন; আর এভাবেই চলতে থাকবে।</p>
+<p>সেজন্যই তিনি বলেছেন: (<strong>মুসালসাল হলো যা বিশেষ কোনো গুণের ওপর ভিত্তি করে বর্ণিত হয়</strong>) অর্থাৎ: রাবী (বর্ণনাকারী) যে গুণের বা অবস্থার কথা উল্লেখ করেছেন তার ওপর ভিত্তি করে। উদাহরণস্বরূপ: নবী করীম সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম যখন পাঠ করলেন যে, আল্লাহ তাআলা শ্রবণকারী ও দর্শনকারী, তখন নবী সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম তাঁর দুই বৃদ্ধাঙ্গুলি তাঁর দুই কানে এবং তর্জনী আঙুল দুটি...</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>١٧</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-18" data-page="18" data-printed-page="١٨">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 18 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ١٨</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مَنْظُومَةِ البَيْقُونِيِّ</span>
+                                  <span>١٨</span>
+                                </div>
+                          <div class="arabic-text"><p>عَلَى عَيْنَيْهِ<sup>(١)</sup>، وَفَعَلَهُ كَذَلِكَ أَبُو هُرَيْرَةَ<sup>(٢)</sup> رَضِيَ اللهُ عَنْهُ؛ هَذَا وَصْفٌ مَنْقُولٌ مُسَلْسَلٌ.</p><p>قَالَ: (<strong>مِثْلُ أَمَا وَاللهِ أَنْبَانِي الفَتَى</strong>) يَعْنِي: أَخْبَرَنِي الفَتَى.</p><p>مِثْلُ: قَوْلِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ لِمُعَاذٍ رَضِيَ اللهُ عَنْهُ: «يَا مُعَاذُ وَاللهِ إِنِّي لَأُحِبُّكَ، لَا تَدَعَنَّ فِي دُبُرِ كُلِّ صَلَاةٍ أَنْ تَقُولَ: اللّٰهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ»<sup>(٣)</sup>، وَحَدَّثَ بِهَا مُعَاذٌ رَضِيَ</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="arabic-footnotes"><p><sup>(١)</sup> رَوَاهُ الحَاكِمُ، كِتَابُ الإِيمَانِ، رَقْمُ (١/ ٧٥/ ٦٣)، مِنْ حَدِيثِ أَبِي هُرَيْرَةَ رَضِيَ اللهُ عَنْهُ، وَلَفْظُهُ: «قَرَأَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: ﴿إِنَّ اللهَ كَانَ سَمِيعًا بَصِيرًا﴾؛ فَوَضَعَ إِصْبَعَهُ الدُّعَاءَ عَلَى عَيْنَيْهِ وَإِبْهَامَيْهِ عَلَى أُذُنَيْهِ».</p><p><sup>(٢)</sup> هُوَ: أَبُو هُرَيْرَةَ عَبْدُ الرَّحْمَنِ بْنُ صَخْرٍ الدَّوْسِيُّ رَضِيَ اللهُ عَنْهُ، كَانَ أَكْثَرَ الصَّحَابَةِ حِفْظًا لِلْحَدِيثِ وَرِوَايَةً لَهُ، قَدِمَ المَدِينَةَ وَرَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ بِخَيْبَرَ، أَسْلَمَ سَنَةَ (٧هـ)، وَلَزِمَ صُحْبَةَ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، تُوُفِّيَ سَنَةَ (٥٧هـ). معرفة الصحابة لأبي نعيم (٤/ ١٨٤٦)، الاستيعاب (٤/ ١٧٦٨)، الإصابة (٧/ ٣٤٨).</p><p><sup>(٣)</sup> رَوَاهُ أَحْمَدُ فِي المُسْنَدِ، رَقْمُ (٢٢١١٩).</p></div>
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>١٨</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহু মানযূমাতিল বাইকূনিয়্যাহ</span>
+                                  <span>١٨</span>
+                                </div>
+                          <div class="bangla-text"><p>চোখদ্বয়ের উপরে<sup>(১)</sup> এবং আবু হুরায়রা<sup>(২)</sup> রাদিয়াল্লাহু আনহুও একইভাবে করেছেন; এটি একটি বর্ণিত মুসালসাল পদ্ধতি।</p><p>তিনি বলেছেন: (<strong>যেমন, আল্লাহর শপথ! যুবকটি আমাকে সংবাদ দিয়েছেন</strong>) অর্থাৎ: যুবকটি আমাকে অবহিত করেছেন।</p><p>উদাহরণস্বরূপ: মুআয রাদিয়াল্লাহু আনহু-এর প্রতি নবী সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম-এর বাণী: "হে মুআয! আল্লাহর শপথ, আমি অবশ্যই তোমাকে ভালোবাসি। তুমি প্রত্যেক সালাতের শেষে এই দোয়াটি পড়তে ছাড়বে না: 'হে আল্লাহ! আপনার যিকির, আপনার শোকর এবং আপনার সুন্দর ইবাদত করার ক্ষেত্রে আমাকে সাহায্য করুন'।"<sup>(৩)</sup> এবং মুআয রাদিয়াল্লাহু আনহু এটি বর্ণনা করেছেন...</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="bangla-footnotes"><p><sup>(১)</sup> ইমাম হাকেম এটি বর্ণনা করেছেন, কিতাবুল ঈমান, নং (১/৭৫/৬৩), আবু হুরায়রা রাদিয়াল্লাহু আনহু-এর বর্ণিত হাদীস থেকে। এর শব্দ নিম্নরূপ: "রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম তিলাওয়াত করলেন: {নিশ্চয়ই আল্লাহ সর্বশ্রোতা ও সর্বদ্রষ্টা}; অতঃপর তিনি তাঁর তর্জনী আঙ্গুল দুই চোখের ওপর এবং বৃদ্ধাঙ্গুলি দুই কানের ওপর রাখলেন।"</p><p><sup>(২)</sup> তিনি হলেন: আবু হুরায়রা আব্দুর রহমান ইবনে সাখর আদ-দাওসী রাদিয়াল্লাহু আনহু। তিনি ছিলেন সাহাবীদের মধ্যে হাদীস মুখস্থ রাখা ও বর্ণনায় সবচেয়ে অগ্রগামী। রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম যখন খায়বারে ছিলেন তখন তিনি মদিনায় আসেন। তিনি ৭ হিজরীতে ইসলাম গ্রহণ করেন এবং নবী সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম-এর সান্নিধ্যে নিরবচ্ছিন্নভাবে অবস্থান করেন। তিনি ৫৭ হিজরীতে ইন্তেকাল করেন। দ্রষ্টব্য: মা'রিফাতুস সাহাবাহ - আবু নুয়াইম (৪/১৮৪৬), আল-ইসতী'আব (৪/১৭৬৮), আল-ইসাবাহ (৭/৩৪৮)।</p><p><sup>(৩)</sup> ইমাম আহমাদ এটি মুসনাদ-এ বর্ণনা করেছেন, নং (২২১১৯)।</p></div>
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>١٨</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-19" data-page="19" data-printed-page="١٩">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 19 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ١٩</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مُتُونِ طَالِبِ العِلْمِ</span>
+                                  <span>١٩</span>
+                                </div>
+                          <div class="arabic-text"><p>اللهُ عَنْهُ<sup>(١)</sup>، وَقَالَ لِمَنْ بَعْدَهُ: «وَاللَّهِ إِنِّي أُحِبُّكَ، لَا تَدَعْ دُبُرَ كُلِّ صَلَاةٍ أَنْ تَقُولَ: اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ» وَهَكَذَا.</p><p>وَمِنْ أَنْوَاعِ التَّسَلْسُلِ أَيْضًا: أَنْ يَكُونَ بِالقَوْلِ أَوْ بِالفِعْلِ، أَوْ لَمَّا حَدَّثَ بِهِ تَبَسَّمَ كَمَا تَبَسَّمَ النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ<sup>(٢)</sup>؛ لِذَا قَالَ:</p><div class="verse"><span>(كَذَاكَ قَدْ حَدَّثَنِيهِ قَائِمَا</span> <span>أَوْ بَعْدَ أَنْ حَدَّثَنِي تَبَسَّمَا)</span></div><p>يَعْنِي: حَدَّثَنِي هَذَا الحَدِيثَ وَهُوَ قَائِمٌ، أَوْ تَبَسَّمَ بَعْدَ أَنْ حَدَّثَنِي، فَالنَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ إِذَا حَدَّثَ بِحَدِيثٍ يَفْعَلُ الرَّاوِي مِثْلَمَا فَعَلَ النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ.</p><p>ثُمَّ قَالَ: (عَزِيزُ مَرْوِي اثْنَيْنِ أَوْ ثَلَاثَهْ) يَذْكُرُ هُنَا تَعْرِيفَ الحَدِيثِ العَزِيزِ، وَالحَدِيثُ العَزِيزُ عَلَى قَوْلِ الجُمْهُورِ وَإِلَيْهِ ذَهَبَ ابْنُ</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="arabic-footnotes"><p><sup>(١)</sup> هُوَ: أَبُو عَبْدِ الرَّحْمَنِ مُعَاذُ بْنُ جَبَلِ بْنِ عَمْرِو بْنِ أَوْسِ بْنِ عَائِذٍ الأَنْصَارِيُّ الخَزْرَجِيُّ، تُوُفِّيَ سَنَةَ (١٨هـ). الإصابة في تمييز الصحابة (١٠/ ٢٠٢).</p><p><sup>(٢)</sup> صحيح البخاري (٢/ ٣٠).</p></div>
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>١٩</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শরহু মুতূনি ত্বলিবিল ইলম</span>
+                                  <span>١٩</span>
+                                </div>
+                          <div class="bangla-text"><p>(মুয়াজ বিন জাবাল) আল্লাহ তাঁর প্রতি সন্তুষ্ট হোন<sup>১</sup>, এবং তিনি তাঁর পরবর্তী ব্যক্তিকে বলেছিলেন: «আল্লাহর কসম, নিশ্চয় আমি তোমাকে ভালোবাসি। অতএব তুমি প্রত্যেক সালাতের শেষে এ কথা বলতে ভুলো না: হে আল্লাহ! আপনার জিকর, আপনার শুকরিয়া এবং আপনার সুন্দর ইবাদতের ক্ষেত্রে আমাকে সাহায্য করুন» এবং এভাবেই (পরম্পরাটি চলতে থাকে)।</p><p>আর 'তাসালসুল' (ধারাবাহিকতা)-এর প্রকারভেদের মধ্যে এটিও রয়েছে যে: তা মৌখিক হতে পারে অথবা কাজের মাধ্যমেও হতে পারে, অথবা যখন তিনি হাদিসটি বর্ণনা করেছেন তখন তিনি মুচকি হেসেছিলেন ঠিক যেমন নবী সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম মুচকি হেসেছিলেন<sup>২</sup>; এজন্য তিনি (রচয়িতা) বলেছেন:</p><div class="verse"><span>(তেমনিভাবে তিনি দাঁড়িয়ে আমার কাছে হাদিসটি বর্ণনা করেছেন</span> <span>অথবা হাদিস বর্ণনার পর তিনি মুচকি হেসেছেন)</span></div><p>অর্থাৎ: তিনি দাঁড়িয়ে আমার কাছে এই হাদিসটি বর্ণনা করেছেন, অথবা বর্ণনা করার পর তিনি মুচকি হেসেছেন। কেননা নবী সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম যখন কোনো হাদিস বর্ণনা করতেন, তখন রাবী (বর্ণনাকারী) ঠিক তেমনটিই করতেন যা নবী সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম করেছিলেন।</p><p>অতঃপর তিনি বললেন: (আজিজ হলো দুই বা তিনজনের বর্ণিত হাদিস)। এখানে তিনি 'আজিজ' হাদিসের সংজ্ঞা উল্লেখ করছেন। জুমহুর (অধিকাংশ) ওলামায়ে কেরামের মতে আজিজ হাদিস হলো সেটি—এবং এই অভিমতের দিকেই গিয়েছেন ইবনে...</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="bangla-footnotes"><p><sup>১</sup> তিনি হলেন: আবু আব্দুর রহমান মুয়াজ ইবনে জাবাল ইবনে আমর ইবনে আউস ইবনে আইজ আল-আনসারী আল-খাজরাজি। তিনি হিজরি ১৮ সনে মৃত্যুবরণ করেন। দ্রষ্টব্য: আল-ইসাবাহ ফি তাময়িযিস সাহাবাহ (১০/২০২)।</p><p><sup>২</sup> সহীহ বুখারী (২/৩০)।</p></div>
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>١٩</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-20" data-page="20" data-printed-page="٢٠">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 20 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٢٠</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مَنْظُومَةِ البَيْقُونِيِّ</span>
+                                  <span>٢٠</span>
+                                </div>
+                          <div class="arabic-text"><p>الصَّلَاحِ<sup>(١)</sup> وَابْنِ كَثِيرٍ<sup>(٢)</sup> وَالسُّيُوطِيِّ<sup>(٣)</sup>: هُوَ أَنْ يَكُونَ فِي كُلِّ طَبَقَةٍ مِنْ طَبَقَاتِ السَّنَدِ الرَّاوِي فِيهَا رَجُلَانِ أَوْ ثَلَاثَةٌ<sup>(٤)</sup>، فَكُلُّ طَبَقَةٍ مِنْ طَبَقَاتِ الحَدِيثِ فِيهَا رَجُلَانِ؛ يُسَمَّى هَذَا الحَدِيثُ عَزِيزاً، وَكَذَلِكَ إِذَا كَانَ فِي كُلِّ طَبَقَةٍ مِنْ أَوَّلِ الحَدِيثِ إِلَى آخِرِهِ ثَلَاثَةُ رِجَالٍ يُسَمَّى عَزِيزاً.</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="arabic-footnotes"><p><sup>(١)</sup> هُوَ: أَبُو عَمْرٍو ابْنُ الصَّلَاحِ تَقِيُّ الدِّينِ عُثْمَانُ بْنُ عَبْدِ الرَّحْمَنِ الكُرْدِيُّ، الشَّهْرَزُورِيُّ، وُلِدَ سَنَةَ (٥٧٧هـ)، وَتُوُفِّيَ سَنَةَ (٦٤٣هـ). «طَبَقَاتُ الشَّافِعِيَّةِ الكُبْرَى» لِلسُّبْكِيِّ (٣٢٦/٨).</p><p><sup>(٢)</sup> هُوَ: أَبُو الفِدَاءِ عِمَادُ الدِّينِ إِسْمَاعِيلُ بْنُ عُمَرَ بْنِ كَثِيرٍ البَصْرِيُّ الشَّافِعِيُّ، وُلِدَ سَنَةَ (٧٠٠هـ)، وَتُوُفِّيَ سَنَةَ (٧٧٤هـ). «العِقْدُ المُذَهَّبُ» لِابْنِ المُلَقِّنِ (٤٢٨).</p><p><sup>(٣)</sup> هُوَ: جَلَالُ الدِّينِ عَبْدُ الرَّحْمَنِ بْنُ أَبِي بَكْرِ بْنِ مُحَمَّدِ ابْنِ سَابِقِ الدِّينِ الخُضَيْرِيُّ السُّيُوطِيُّ، وُلِدَ سَنَةَ (٨٤٩هـ)، وَتُوُفِّيَ سَنَةَ (٩١١هـ). «الأَعْلَامُ» لِلزِّرِكْلِيِّ (٣٠١/٣).</p><p><sup>(٤)</sup> «مُقَدِّمَةُ ابْنِ الصَّلَاحِ» (ص ٢٧٠)، «البَاعِثُ الحَثِيثُ» لِابْنِ كَثِيرٍ (ص ١٦٧)، «مُعْجَمُ مَقَالِيدِ العُلُومِ» لِلسُّيُوطِيِّ (ص ٤٢).</p></div>
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٢٠</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহু মানজুমাতিল বাইকুনি</span>
+                                  <span>٢٠</span>
+                                </div>
+                          <div class="bangla-text"><p>ইবনুস সালাহ<sup>১</sup>, ইবনু কাসীর<sup>২</sup> এবং সুয়ূতী<sup>৩</sup>-এর মতে (আযীয হাদিসের সংজ্ঞা হলো): তা হলো সনদের প্রতিটি স্তরে বর্ণনাকারীর সংখ্যা দুইজন বা তিনজন হওয়া।<sup>৪</sup> সুতরাং হাদিসের প্রতিটি স্তরে যদি দুইজন করে বর্ণনাকারী থাকে, তবে সেই হাদিসকে ‘আযীয’ বলা হয়; একইভাবে যদি হাদিসের শুরু থেকে শেষ পর্যন্ত প্রতিটি স্তরে তিনজন করে বর্ণনাকারী থাকে, তবে তাকেও ‘আযীয’ বলা হয়।</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="bangla-footnotes"><p><sup>১</sup> তিনি হলেন: আবু আমর ইবনুস সালাহ তাকীউদ্দীন উসমান ইবনু আবদুর রহমান আল-কুরদী আশ-শাহরাযূরী। তিনি ৫৭৭ হিজরি সনে জন্মগ্রহণ করেন এবং ৬৪৩ হিজরি সনে মৃত্যুবরণ করেন। সুবকী রচিত ‘তবাকাতুশ শাফিইয়্যাহ আল-কুবরা’ (৮/৩২৬)।</p><p><sup>২</sup> তিনি হলেন: আবুল ফিদা ইমাদুদ্দীন ইসমাঈল ইবনু উমর ইবনু কাসীর আল-বাসরী আশ-শাফিঈ। তিনি ৭০০ হিজরি সনে জন্মগ্রহণ করেন এবং ৭৭৪ হিজরি সনে মৃত্যুবরণ করেন। ইবনুল মুলাক্কিন রচিত ‘আল-ইকদুল মুযাহহাব’ (৪২৮)।</p><p><sup>৩</sup> তিনি হলেন: জালালুদ্দীন আবদুর রহমান ইবনু আবু بকর ইবনু মুহাম্মাদ ইবনু সাবিকুদ্দীন আল-খুদাইরী আস-সুয়ূতী। তিনি ৮৪৯ হিজরি সনে জন্মগ্রহণ করেন এবং ৯১১ হিজরি সনে মৃত্যুবরণ করেন। যিরিকলী রচিত ‘আল-আ'লাম’ (৩/৩০১)।</p><p><sup>৪</sup> দেখুন: ‘মুকাদ্দিমাহ ইবনুস সালাহ’ (পৃ. ২৭০), ইবনু কাসীর রচিত ‘আল-বা'ইছুল হাশীছ’ (পৃ. ১৬৭), সুয়ূতী রচিত ‘মু'জামু মাকালীদিল উলূম’ (পৃ. ৪২)।</p></div>
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٢٠</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-21" data-page="21" data-printed-page="٢١">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 21 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٢١</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مُتُونِ طَالِبِ الْعِلْمِ</span>
+                                  <span>٢١</span>
+                                </div>
+                          <div class="arabic-text"><p>قَالَ ابْنُ حِبَّانَ<sup>(١)</sup>: «وَلَا يُوجَدُ فِي السُّنَّةِ شَيْءٌ مِنْ ذَلِكَ»<sup>(٢)</sup>؛ يَعْنِي: مِنْ أَوَّلِ الْحَدِيثِ إِلَى آخِرِهِ لَا يُوجَدُ رَجُلَانِ فِي طَبَقَاتِ السَّنَدِ، وَكَذَا مِنْ أَوَّلِهِ إِلَى آخِرِهِ لَا يُوجَدُ ثَلَاثَةُ رِجَالٍ.</p><p>وَذَهَبَ ابْنُ حَجَرٍ<sup>(٣)</sup> إِلَى أَنَّ الْحَدِيثَ الْعَزِيزَ: أَنْ يَرْوِيَ الْحَدِيثَ فِي كُلِّ طَبَقَةٍ رَجُلَانِ وَلَيْسَ ثَلَاثَةً<sup>(٤)</sup>.</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="arabic-footnotes"><p><sup>(١)</sup> هُوَ: أَبُو حَاتِمٍ مُحَمَّدُ بْنُ حِبَّانَ بْنِ أَحْمَدَ بْنِ حِبَّانَ بْنِ مُعَاذِ بْنِ حَنْظَلَةَ بْنِ مَالِكِ بْنِ زَيْدِ مَنَاةَ بْنِ تَمِيمٍ التَّمِيمِيُّ البُسْتِيُّ، وُلِدَ سَنَةَ مِئَتَيْنِ وَبِضْعٍ وَسَبْعِينَ، وَتُوُفِّيَ سَنَةَ (٣٥٤هـ). تَذْكِرَةُ الْحُفَّاظِ لِلذَّهَبِيِّ (٣ / ٩٠)، سِيَرُ أَعْلَامِ النُّبَلَاءِ لِلذَّهَبِيِّ (١٦ / ٩٢).</p><p><sup>(٢)</sup> صَحِيحُ ابْنِ حِبَّانَ (١ / ١٥٦)، بِلَفْظِ: «فَأَمَّا الْأَخْبَارُ فَإِنَّهَا كُلُّهَا أَخْبَارُ آحَادٍ؛ لِأَنَّهُ لَيْسَ يُوجَدُ عَنِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ خَبَرٌ مِنْ رِوَايَةِ عَدْلَيْنِ، رَوَى أَحَدُهُمَا عَنْ عَدْلَيْنِ، وَكُلُّ وَاحِدٍ مِنْهُمَا عَنْ عَدْلَيْنِ حَتَّى يَنْتَهِيَ ذَلِكَ إِلَى رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ».</p><p><sup>(٣)</sup> هُوَ: أَبُو الْفَضْلِ شِهَابُ الدِّينِ أَحْمَدُ بْنُ عَلِيِّ بْنِ مُحَمَّدِ بْنِ مُحَمَّدِ بْنِ عَلِيِّ بْنِ مَحْمُودِ بْنِ أَحْمَدَ الْكِنَانِيُّ الْعَسْقَلَانِيُّ ثُمَّ الْمِصْرِيُّ الشَّافِعِيُّ، وُلِدَ سَنَةَ (٧٧٣هـ)، وَتُوُفِّيَ سَنَةَ (٨٥٢هـ). طَبَقَاتُ الْحُفَّاظِ لِلسُّيُوطِيِّ (١ / ٥٥٢).</p><p><sup>(٤)</sup> نُزْهَةُ النَّظَرِ فِي تَوْضِيحِ نُخْبَةِ الْفِكَرِ - بِتَحْقِيقِنَا - (ص ٩٣).</p></div>
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٢١</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহু মুতূনি ত্বালিবিল 'ইলম</span>
+                                  <span>٢١</span>
+                                </div>
+                          <div class="bangla-text"><p>ইবনে হিব্বান<sup>(১)</sup> বলেন: “সুন্নাহর মধ্যে এর কোনো অস্তিত্ব নেই”<sup>(২)</sup>; অর্থাৎ: হাদিসের শুরু থেকে শেষ পর্যন্ত সনদের স্তরসমূহে এমন কোনো উদাহরণ পাওয়া যায় না যেখানে সর্বত্র মাত্র দুইজন রাবী রয়েছেন, আর একইভাবে শুরু থেকে শেষ পর্যন্ত সর্বত্র মাত্র তিনজন রাবী রয়েছেন এমন উদাহরণও নেই।</p><p>আর ইবনে হাজার<sup>(৩)</sup>-এর অভিমত হলো যে, ‘আজিজ হাদিস’ হলো: প্রতি স্তরে দুইজন রাবী হাদিসটি বর্ণনা করবেন, তিনজন নয়<sup>(৪)</sup>।</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="bangla-footnotes"><p><sup>(১)</sup> তিনি হলেন: আবু হাতিম মুহাম্মদ বিন হিব্বান বিন আহমাদ বিন হিব্বান বিন মুআয বিন হানযালা বিন মালিক বিন যাইদ মানাত বিন তামীম আত-তামীমী আল-বুসতী। তিনি দুইশত সত্তরোর্ধ্ব কোনো এক সালে জন্মগ্রহণ করেন এবং ৩৫৪ হিজরিতে মৃত্যুবরণ করেন। আয-যাহাবীর ‘তাযকিরাতুল হুফফায’ (৩/৯০), আয-যাহাবীর ‘সিয়ারু আ'লামিন নুবালা’ (১৬/৯২)।</p><p><sup>(২)</sup> সহীহ ইবনে হিব্বান (১/১৫৬); শব্দগুলো হলো: “আর খবরের (হাদিসের) ক্ষেত্রে এ সবগুলিই হলো একক সংবাদ (আখবারুল আহাদ); কারণ নবী সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম থেকে এমন কোনো সংবাদ পাওয়া যায় না যা দুইজন নির্ভরযোগ্য রাবী বর্ণনা করেছেন, যাদের একজন দুইজন নির্ভরযোগ্য রাবী থেকে বর্ণনা করেছেন এবং তাদের প্রত্যেকে আবার দুইজন নির্ভরযোগ্য রাবী থেকে—এভাবে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম পর্যন্ত পৌঁছেছে।”</p><p><sup>(৩)</sup> তিনি হলেন: আবুল ফযল শিহাবুদ্দীন আহমাদ বিন আলী বিন মুহাম্মদ বিন মুহাম্মদ বিন আলী বিন মাহমুদ বিন আহমাদ আল-কিনানী আল-আসকালানী, অতঃপর আল-মিসরী আশ-শাফিঈ। তিনি ৭৭৩ হিজরিতে জন্মগ্রহণ করেন এবং ৮৫২ হিজরিতে মৃত্যুবরণ করেন। আস-সুয়ূতী’র ‘ত্ববাকাতুল হুফফায’ (১/৫৫২)।</p><p><sup>(৪)</sup> নুযহাতুন নাযার ফী তাওযীহি নুখবাতিল ফিকার - আমাদের তাহকীককৃত - (পৃ. ৯৩)।</p></div>
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٢١</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-22" data-page="22" data-printed-page="٢٢">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 22 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٢٢</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مَنْظُومَةِ الْبَيْقُونِيِّ</span>
+                                  <span>٢٢</span>
+                                </div>
+                          <div class="arabic-text"><p>ثُمَّ بَعْدَ ذَلِكَ يَنْتَقِلُ إِلَى تَعْرِيفِ الْحَدِيثِ الْمَشْهُورِ، فَقَالَ: (<strong>مَشْهُورٌ مَرْوِي فَوْقَ مَا ثَلَاثَهْ</strong>) يَعْنِي: إِذَا كَانَ فِي كُلِّ طَبَقَةٍ مِنْ طَبَقَاتِ الْإِسْنَادِ أَكْثَرُ مِنْ ثَلَاثَةِ رِجَالٍ: فَهُوَ يُسَمَّى الْحَدِيثَ الْمَشْهُورَ.</p><p>ثُمَّ قَالَ: (<strong>مُعَنْعَنٌ كَعَنْ سَعِيدٍ عَنْ كَرَمْ</strong>) يَذْكُرُ هُنَا الْحَدِيثَ الْمُعَنْعَنَ، وَالْحَدِيثُ الْمُعَنْعَنُ: هُوَ أَنْ يَرْوِيَ الرَّاوِي مَا عِنْدَهُ مِنْ حَدِيثٍ بِلَفْظِ «عَنْ»، كَأَنْ يَقُولَ: حَدَّثَنَا الْبُخَارِيُّ عَنْ قُتَيْبَةَ عَنْ سَعِيدٍ، فَهَذَا يُسَمَّى حَدِيثاً مُعَنْعَناً، لِذَلِكَ قَالَ: (<strong>مُعَنْعَنٌ كَعَنْ سَعِيدٍ عَنْ كَرَمْ</strong>).</p><p>ثُمَّ يَذْكُرُ الْحَدِيثَ الْمُبْهَمَ، قَالَ: (<strong>وَمُبْهَمٌ مَا فِيهِ رَاوٍ لَمْ يُسَمْ</strong>) يَعْنِي: الْحَدِيثُ الْمُبْهَمُ: هُوَ الَّذِي فِي أَحَدِ إِسْنَادِهِ رَجُلٌ لَمْ يُسَمَّ، سَوَاءٌ كَانَ مِنْ أَوَّلِ الْحَدِيثِ أَوْ آخِرِهِ، إِلَّا أَنَّ جَهَالَةَ الصَّحَابِيِّ لَا تَضُرُّ، وَالْمُبْهَمُ أَيْضاً قَدْ يَكُونُ فِي الْمَتْنِ.</p><p>مِثَالُ الْمُبْهَمِ فِي الْمَتْنِ: «أَنَّ امْرَأَةً أَتَتِ النَّبِيَّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ فَسَأَلَتْهُ فَقَالَتْ» هَذِهِ امْرَأَةٌ مُبْهَمَةٌ.</p><p>وَالْإِبْهَامُ فِي الْمَتْنِ لَا يَضُرُّ، وَأَمَّا الَّذِي يَضُرُّ هُوَ الْإِبْهَامُ فِي السَّنَدِ بِغَيْرِ الصَّحَابَةِ.</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٢٢</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহুন মানজুমাতিল বাইকুনিয়্যাহ</span>
+                                  <span>٢٢</span>
+                                </div>
+                          <div class="bangla-text"><p>অতঃপর এরপর তিনি ‘মাশহুর’ হাদীসের সংজ্ঞার দিকে অগ্রসর হয়েছেন এবং বলেছেন: (<strong>মশহুর হলো যা তিনের অধিক রাবী কর্তৃক বর্ণিত</strong>)। অর্থাৎ: যদি সনদের প্রত্যেক স্তরে তিনজনের অধিক বর্ণনাকারী থাকেন, তবে তাকে ‘মাশহুর’ হাদীস বলা হয়।</p><p>এরপর তিনি বলেছেন: (<strong>মুআনআন হলো যেমন সায়ীদ হতে, কারাম হতে বর্ণিত</strong>)। এখানে তিনি ‘মুআনআন’ হাদীস উল্লেখ করেছেন। মুআনআন হাদীস হলো: রাবী তার নিকট থাকা হাদীস ‘আন’ (عن - হতে) শব্দযোগে বর্ণনা করা। যেমন কেউ বলল: ‘আমাদের নিকট ইমাম বুখারী বর্ণনা করেছেন কুতায়বা হতে, তিনি সায়ীদ হতে’। এটাকে ‘মুআনআন’ হাদীস বলা হয়। এজন্যই তিনি বলেছেন: (<strong>মুআনআন হলো যেমন সায়ীদ হতে, কারাম হতে বর্ণিত</strong>)।</p><p>এরপর তিনি ‘মুবহাম’ হাদীস উল্লেখ করেছেন। তিনি বলেছেন: (<strong>মুবহাম হলো যাতে এমন রাবী থাকে যার নাম উল্লেখ করা হয়নি</strong>)। অর্থাৎ: মুবহাম হাদীস হলো এমন হাদীস যার সনদের কোনো এক স্তরে এমন একজন লোক থাকে যার নাম উল্লেখ করা হয়নি; চাই তা হাদীসের শুরুতে হোক বা শেষে। তবে সাহাবীর পরিচয় অজ্ঞাত থাকা (রেওয়ায়েতের ক্ষেত্রে) কোনো ক্ষতি করে না। আর ‘মুবহাম’ কখনও মতনের মধ্যেও হতে পারে।</p><p>মতনের মধ্যে মুবহামের উদাহরণ: ‘এক নারী নবী সাল্লাল্লাহু আলাইহি ওয়াসাল্লামের নিকট আসলেন এবং তাঁকে প্রশ্ন করে বললেন...’। এখানে এই নারী হলেন ‘মুবহাম’ (অজ্ঞাতনামা)।</p><p>মতনের মধ্যে মুবহাম থাকা কোনো ক্ষতি করে না; বরং যা ক্ষতি করে তা হলো সাহাবী ব্যতীত সনদের অন্য স্তরে কোনো রাবীর পরিচয় মুবহাম বা অজ্ঞাত থাকা।</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٢٢</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-23" data-page="23" data-printed-page="٢٣">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 23 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٢٣</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مُتُونِ طَالِبِ الْعِلْمِ</span>
+                                  <span>٢٣</span>
+                                </div>
+                          <div class="arabic-text"><div class="verse">١٤- وَكُلُّ مَا قَلَّتْ رِجَالُهُ عَلَا &nbsp;&nbsp;&nbsp;&nbsp; وَضِدُّهُ ذَاكَ الَّذِي قَدْ نَزَلَا</div><div class="verse">١٥- وَمَا أَضَفْتَهُ إِلَى الْأَصْحَابِ مِنْ &nbsp;&nbsp;&nbsp;&nbsp; قَوْلٍ وَفِعْلٍ فَهُوَ مَوْقُوفٌ زُكِنْ</div><div class="verse">١٦- وَمُرْسَلٌ مِنْهُ الصَّحَابِيُّ سَقَطْ &nbsp;&nbsp;&nbsp;&nbsp; وَقُلْ غَرِيبٌ مَا رَوَى رَاوٍ فَقَطْ</div><div class="verse">١٧- وَكُلُّ مَا لَمْ يَتَّصِلْ بِحَالِ &nbsp;&nbsp;&nbsp;&nbsp; إِسْنَادُهُ مُنْقَطِعُ الْأَوْصَالِ</div><br><p>قَالَ:</p><strong>(وَكُلُّ مَا قَلَّتْ رِجَالُهُ عَلَا &nbsp;&nbsp;&nbsp;&nbsp; وَضِدُّهُ ذَاكَ الَّذِي قَدْ نَزَلَا)</strong><p>يَذْكُرُ هُنَا الْحَدِيثَ الْعَالِيَ وَالْحَدِيثَ النَّازِلَ.</p><p>فَإِذَا كَانَ السَّنَدُ رِجَالُهُ قِلَّةٌ: فَهَذَا يُسَمَّى عِنْدَ الْمُحَدِّثِينَ الْحَدِيثَ الْعَالِيَ، مِثَالُ ذَلِكَ: مَالِكٌ عَنْ نَافِعٍ عَنْ ابْنِ عُمَرَ، وَكَذَا مَا هُوَ مِنْ ثُلَاثِيَّاتِ الْإِمَامِ أَحْمَدَ، وَأَقَلُّ مَا وُجِدَ عِنْدَ الْبُخَارِيِّ<sup>(١)</sup> رَجُلَانِ إِلَى الصَّحَابَةِ، وَعِنْدَ مُسْلِمٍ<sup>(٢)</sup> ثَلَاثَةٌ، فَإِذَا قَلَّ رِجَالُ السَّنَدِ: يُسَمَّى حَدِيثاً</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="arabic-footnotes"><p><sup>(١)</sup> هُوَ: أَبُو عَبْدِ اللهِ مُحَمَّدُ بْنُ إِسْمَاعِيلَ بْنِ إِبْرَاهِيمَ بْنِ الْمُغِيرَةِ بْنِ بَرْدِزْبَه الْجُعْفِيُّ مَوْلَاهُمُ الْبُخَارِيُّ، وُلِدَ سَنَةَ (١٩٤هـ)، وَتُوُفِّيَ سَنَةَ (٢٥٦). تَذْكِرَةُ الْحُفَّاظِ لِلذَّهَبِيِّ (٢/ ١٠٤).</p><p><sup>(٢)</sup> هُوَ: أَبُو الْحُسَيْنِ مُسْلِمُ بْنُ الْحَجَّاجِ الْقُشَيْرِيُّ النَّيْسَابُورِيُّ، وُلِدَ سَنَةَ</p></div>
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٢٣</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শরহু মুতূনি ত্বালিবিল ইলম</span>
+                                  <span>٢٣</span>
+                                </div>
+                          <div class="bangla-text"><div class="verse">১৪- আর যার বর্ণনাকারী সংখ্যা কম তা ‘আলী’ (উচ্চ), এবং এর বিপরীত হলো তা যা ‘নাযিল’ (নিম্ন) হয়েছে।</div><div class="verse">১৫- আর সাহাবীগণের দিকে তুমি যা সম্বন্ধ করেছ—কথা হোক বা কাজ—তা ‘মাওকূফ’ হিসেবে পরিচিত।</div><div class="verse">১৬- আর ‘মুরসাল’ তা যেখান থেকে সাহাবী বাদ পড়েছেন; আর বল, ‘গারীব’ হলো তা যা কেবল একজন বর্ণনাকারী বর্ণনা করেছেন।</div><div class="verse">১৭- আর যার সনদ কোনোভাবেই সংযুক্ত নয়, তা ‘মুনকাতিউল আওসাল’ (ছিন্নসূত্র)।</div><br><p>তিনি বলেছেন:</p><strong>(আর যার বর্ণনাকারী সংখ্যা কম তা ‘আলী’... এবং এর বিপরীত হলো তা যা ‘নাযিল’ হয়েছে)</strong><p>এখানে তিনি ‘হাদীসে আলী’ (উচ্চ সনদসম্পন্ন হাদীস) ও ‘হাদীসে নাযিল’ (নিম্ন সনদসম্পন্ন হাদীস) সম্পর্কে আলোচনা করছেন।</p><p>সুতরাং যখন সনদের বর্ণনাকারী সংখ্যা কম হয়, তখন মুহাদ্দিসগণের পরিভাষায় একে ‘আল-হাদীসুল আলী’ বলা হয়। এর উদাহরণ হলো: ইমাম মালিক, নাফে’ থেকে, তিনি ইবনে উমর থেকে বর্ণনা করেছেন। অনুরূপভাবে ইমাম আহমদের ‘সুলাসিয়্যাত’ (তিন বর্ণনাকারীবিশিষ্ট সনদসমূহ) এর অন্তর্ভুক্ত। আর ইমাম বুখারী<sup>১</sup>-এর নিকট (সাহাবী পর্যন্ত পৌঁছাতে) সর্বনিম্ন যা পাওয়া যায় তা হলো দুইজন ব্যক্তি, এবং ইমাম মুসলিম<sup>২</sup>-এর নিকট তিনজন। সুতরাং যখন সনদের বর্ণনাকারী সংখ্যা কমে যায়, তখন একে বলা হয় হাদীসে...</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="bangla-footnotes"><p><sup>১</sup> তিনি হলেন: আবু আব্দুল্লাহ মুহাম্মদ বিন ইসমাইল বিন ইব্রাহিম বিন আল-মুগীরা বিন বারদিযবাহ আল-জু’ফী মাওলাহুম আল-বুখারী। তিনি ১৯৪ হিজরীতে জন্মগ্রহণ করেন এবং ২৫৬ হিজরীতে মৃত্যুবরণ করেন। দ্রষ্টব্য: যাহাবীর ‘তাযকিরাতুল হুফফায’ (২/১০৪)।</p><p><sup>২</sup> তিনি হলেন: আবু আল-হুসাইন মুসলিম বিন আল-হাজ্জাজ আল-কুশায়রী আন-নিশাপুরী। তিনি জন্মগ্রহণ করেন...</p></div>
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٢٣</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-24" data-page="24" data-printed-page="٢٤">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 24 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٢٤</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مَنْظُومَةِ الْبَيْقُونِيِّ</span>
+                                  <span>٢٤</span>
+                                </div>
+                          <div class="arabic-text"><p>عَالِيًا.</p><p>وَإِذَا كَثُرَ رِجَالُ السَّنَدِ: يُسَمَّى حَدِيثًا نَازِلًا، بِغَضِّ النَّظَرِ عَنْ صِحَّتِهِ أَوْ عَدَمِهَا، فَقَدْ يَكُونُ الْحَدِيثُ نَازِلًا وَهُوَ صَحِيحٌ، وَقَدْ يَكُونُ الْحَدِيثُ عَالِيًا وَهُوَ ضَعِيفٌ.</p><p>ثُمَّ يَذْكُرُ رَحِمَهُ اللهُ تَعْرِيفَ الْحَدِيثِ الْمَوْقُوفِ وَهُوَ: مَا أُضِيفَ إِلَى الصَّحَابِيِّ مِنْ قَوْلٍ أَوْ فِعْلٍ أَوْ تَقْرِيرٍ؛ لِذَا قَالَ:</p><div class="verse"><span class="hemistich">وَمَا أَضَفْتَهُ إِلَى الْأَصْحَابِ مِنْ</span> <span class="hemistich">قَوْلٍ وَفِعْلٍ فَهْوَ مَوْقُوفٌ زُكِنْ</span></div><p>فَأَقْوَالُ الصَّحَابَةِ جَمِيعًا نَقُولُ: إِنَّهَا مَوْقُوفَةٌ، مِثْلُ: قَوْلِ عُثْمَانَ رَضِيَ اللهُ عَنْهُ عَنِ الْخَمْرِ أَنَّهَا أُمُّ الْخَبَائِثِ<sup>(١)</sup>؛ نَقُولُ: هَذَا مَوْقُوفٌ.</p><p>ثُمَّ قَالَ: (وَمُرْسَلٌ مِنْهُ الصَّحَابِيُّ سَقَطْ) يَذْكُرُ هُنَا تَعْرِيفَ الْحَدِيثِ الْمُرْسَلِ: وَهُوَ مَا سَقَطَ مِنْهُ الصَّحَابِيُّ، فَإِذَا كَانَ مُسْنَدًا وَسَقَطَ مِنْهُ الصَّحَابِيُّ؛ نَقُولُ: هَذَا الْحَدِيثُ الْمُرْسَلُ.</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="arabic-footnotes"><p><sup>(٢٠٤هـ)، وَتُوُفِّيَ سَنَةَ (٢٦١هـ). تَذْكِرَةُ الْحُفَّاظِ لِلذَّهَبِيِّ (٢ / ١٢٥).</sup></p><p><sup>(١) رَوَاهُ النَّسَائِيُّ، كِتَابُ الْأَشْرِبَةِ، ذِكْرُ الرِّوَايَةِ الْمُبَيِّنَةِ عَنْ صَلَوَاتِ شَارِبِ الْخَمْرِ، رَقْمُ (٥٦٦٦)، وَلَفْظُهُ: «اجْتَنِبُوا الْخَمْرَ؛ فَإِنَّهَا أُمُّ الْخَبَائِثِ».</sup></p></div>
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٢٤</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহু মানযুমাতিল বাইকুনিয়্যাহ</span>
+                                  <span>٢٤</span>
+                                </div>
+                          <div class="bangla-text"><p>উচ্চ পর্যায়ের।</p><p>আর যখন সনদের রাবী বা বর্ণনাকারী সংখ্যা বৃদ্ধি পায়, তখন তাকে 'নাযিল' (নিম্ন পর্যায়ের) হাদীস বলা হয়; এর বিশুদ্ধতা বা অশুদ্ধতার বিষয়টি বিবেচনা না করেই। কেননা কোনো হাদীস 'নাযিল' হওয়া সত্ত্বেও 'সহীহ' (বিশুদ্ধ) হতে পারে, আবার কোনো হাদীস 'আলি' (উচ্চ পর্যায়ের) হওয়া সত্ত্বেও 'যয়ীফ' (দুর্বল) হতে পারে।</p><p>এরপর তিনি (রহিমাহুল্লাহ) 'মাওকুফ' হাদীসের সংজ্ঞা উল্লেখ করেছেন। আর তা হলো: যা সাহাবীর কথা, কাজ বা সম্মতির দিকে সম্বন্ধযুক্ত করা হয়। এজন্য তিনি বলেছেন:</p><div class="verse"><span class="hemistich">আর যা তুমি সাহাবীদের দিকে সম্বন্ধযুক্ত করেছ</span> <span class="hemistich">কথা ও কাজের মধ্য হতে, তবে তা হলো 'মাওকুফ', যা চিনে রাখা হয়েছে।</span></div><p>সুতরাং সাহাবীদের সকল বক্তব্যকেই আমরা বলব যে, তা 'মাওকুফ'। যেমন: উসমান (রাযিয়াল্লাহু আনহু)-এর মদ সম্পর্কে উক্তি যে, "তা সকল পাপাচারের মূল"<sup>১</sup>; আমরা একে 'মাওকুফ' বলব।</p><p>তারপর তিনি বলেন: "আর 'মুরসাল' হলো যাতে সাহাবী বাদ পড়েছেন"। এখানে তিনি 'মুরসাল' হাদীসের সংজ্ঞা উল্লেখ করছেন: তা হলো যার (সনদ) থেকে সাহাবী বাদ পড়েছেন। সুতরাং সনদটি যদি 'মুসনাদ' (সংযুক্ত) হয় এবং তা থেকে সাহাবী বাদ পড়েন, তবে তাকে আমরা বলব 'মুরসাল' হাদীস।</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="bangla-footnotes"><p><sup>(২০৪ হি.), এবং মৃত্যুবরণ করেন (২৬১ হি.) সনে। তাযকিরাতুল হুফফায—যাহাবী (২/১২৫)।</sup></p><p><sup>১. ইমাম নাসাঈ এটি বর্ণনা করেছেন, কিতাবুল আশরিবা (পানীয় অধ্যায়), মদপানকারীর সালাত স্পষ্টকারী বর্ণনা পরিচ্ছেদ, হাদীস নং (৫৬৬৬)। এর শব্দগুলো হলো: "তোমরা মদ পরিহার করো; কেননা তা হলো সকল পাপাচারের মূল।"</sup></p></div>
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٢٤</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-25" data-page="25" data-printed-page="٢٥">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 25 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٢٥</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مُتُونِ طَالِبِ الْعِلْمِ</span>
+                                  <span>٢٥</span>
+                                </div>
+                          <div class="arabic-text"><p>وَالْحَدِيثُ الْمُرْسَلُ لَا يُحْتَجُّ بِهِ، فَهُوَ مِنْ أَقْسَامِ الْحَدِيثِ الضَّعِيفِ، كَمَا صَنَّفَ ذَلِكَ مُسْلِمٌ<sup>(١)</sup> وَالنَّوَوِيُّ<sup>(٢)</sup><sup>(٣)</sup> رَحِمَهُمَا اللهُ.</p><p>ثُمَّ يَذْكُرُ رَحِمَهُ اللهُ الْحَدِيثَ الْغَرِيبَ فَقَالَ: <strong>(وَقُلْ غَرِيْبٌ مَا رَوَى رَاوٍ فَقَطْ)</strong> يَعْنِي: إِذَا كَانَ مِنْ أَوَّلِ السَّنَدِ إِلَى آخِرِهِ رَاوٍ فَقَطْ: فَهَذَا يُسَمَّى حَدِيثاً غَرِيباً.</p><ul><li>فَإِذَا كَانَ وَاحِدٌ فِي كُلِّ طَبَقَةٍ فِي السَّنَدِ: فَهَذَا الْغَرِيبُ.</li><li>وَإِذَا كَانَ اثْنَيْنِ أَوْ ثَلَاثَةً: فَهَذَا الْعَزِيزُ.</li><li>وَإِذَا كَانَ أَكْثَرُ مِنْ ثَلَاثَةٍ: فَهَذَا الْمَشْهُورُ.</li></ul><p>ثُمَّ قَالَ:</p><div class="verse"><span>(وَكُلُّ مَا لَمْ يَتَّصِلْ بِحَالٍ</span><span>إِسْنَادُهُ مُنْقَطِعُ الْأَوْصَالِ)</span></div></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="arabic-footnotes"><p><sup>(١)</sup> هُوَ: أَبُو الْحُسَيْنِ مُسْلِمُ بْنُ الْحَجَّاجِ الْقُشَيْرِيُّ النَّيْسَابُورِيُّ، وُلِدَ سَنَةَ (٢٠٤هـ)، وَتُوُفِّيَ سَنَةَ (٢٦١هـ). تَذْكِرَةُ الْحُفَّاظِ لِلذَّهَبِيِّ (٢/ ١٢٥).</p><p><sup>(٢)</sup> هُوَ: أَبُو زَكَرِيَّا يَحْيَى بْنُ شَرَفِ بْنِ مُرِيِّ بْنِ حَسَنِ بْنِ حُسَيْنِ بْنِ حِزَامِ ابْنِ مُحَمَّدِ بْنِ جُمْعَةَ النَّوَوِيُّ الشَّافِعِيُّ، وُلِدَ سَنَةَ (٦٣١هـ)، وَتُوُفِّيَ سَنَةَ (٦٧٦هـ). طَبَقَاتُ الشَّافِعِيَّةِ الْكُبْرَى لِلسُّبْكِيِّ (٨/ ٣٩٦).</p><p><sup>(٣)</sup> صَحِيحُ مُسْلِمٍ (١/ ٢٩)، الْمِنْهَاجُ شَرْحُ صَحِيحِ مُسْلِمٍ لِلنَّوَوِيِّ (١/ ١٣٢).</p></div>
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٢٥</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">ইলম অন্বেষণকারীর মূল পাঠসমূহের ব্যাখ্যা</span>
+                                  <span>٢٥</span>
+                                </div>
+                          <div class="bangla-text"><p>আর মুরসাল হাদীস দলীল হিসেবে গ্রহণযোগ্য নয়, সুতরাং তা যঈফ (দুর্বল) হাদীসের প্রকারসমূহের অন্তর্ভুক্ত। যেমনটি ইমাম মুসলিম<sup>(১)</sup> ও ইমাম নববী<sup>(২)</sup><sup>(৩)</sup> (আল্লাহ তাঁদের ওপর রহম করুন) বিন্যস্ত করেছেন।</p><p>অতঃপর তিনি (রহিমাহুল্লাহ) ‘গারীব’ হাদীস প্রসঙ্গে বলেন: <strong>(وَقُلْ غَرِيْبٌ مَا رَوَى رَاوٍ فَقَطْ)</strong> অর্থাৎ: যদি সনদের শুরু থেকে শেষ পর্যন্ত মাত্র একজন বর্ণনাকারী থাকে, তবে তাকে ‘গারীব’ হাদীস বলা হয়।</p><ul><li>যদি সনদের প্রতিটি স্তরে একজন করে বর্ণনাকারী থাকে, তবে তা ‘গারীব’।</li><li>যদি দুইজন বা তিনজন হয়, তবে তা ‘আযীয’।</li><li>আর যদি তিনজনের অধিক হয়, তবে তা ‘মাশহুর’।</li></ul><p>অতঃপর তিনি বলেন:</p><div class="verse"><span>(আর যা কিছু কোনো অবস্থাতেই অবিচ্ছিন্ন নয়,</span><span>তার সনদটি সংযোগবিচ্ছিন্ন ও কর্তিত।)</span></div></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="bangla-footnotes"><p><sup>(১)</sup> তিনি হলেন: আবুল হুসাইন মুসলিম ইবনুল হাজ্জাজ আল-কুশাইরী আন-নাইসাবুরী। তিনি ২০৪ হিজরিতে জন্মগ্রহণ করেন এবং ২৬১ হিজরিতে মৃত্যুবরণ করেন। [তাযকিরাতুল হুফফায লিয-যাহাবী (২/১২৫)]।</p><p><sup>(২)</sup> তিনি হলেন: আবু যাকারিয়া ইয়াহইয়া ইবনে শারাফ ইবনে মুররি ইবনে হাসান ইবনে হুসাইন ইবনে হিযাম ইবনে মুহাম্মাদ ইবনে জুমআহ আন-নববী আশ-শাফিঈ। তিনি ৬৩১ হিজরিতে জন্মগ্রহণ করেন এবং ৬৭৬ হিজরিতে মৃত্যুবরণ করেন। [ত্বাবাকাতুশ শাফিঈয়্যাহ আল-কুবরা লিস-সুবকী (৮/৩৯৬)]।</p><p><sup>(৩)</sup> সহীহ মুসলিম (১/২৯), আল-মিনহাজ শারহু সহীহ মুসলিম লিন-নববী (১/১৩২)।</p></div>
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٢٥</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-26" data-page="26" data-printed-page="٢٦">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 26 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٢٦</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مَنْظُومَةِ الْبَيْقُونِيِّ</span>
+                                  <span>٢٦</span>
+                                </div>
+                          <div class="arabic-text"><p>يَذْكُرُ هُنَا الْحَدِيثَ الْمُنْقَطِعَ وَهُوَ: مَا سَقَطَ مِنْهُ رَاوٍ مِنْ أَيِّ جِهَةٍ مِنَ السَّنَدِ، سَوَاءً مِنْ أَوَّلِهِ أَوْ مِنْ آخِرِهِ أَوْ مِنْ وَسَطِهِ.</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٢٦</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহু মানজুমাতিল বাইকুনি</span>
+                                  <span>٢٦</span>
+                                </div>
+                          <div class="bangla-text"><p>এখানে তিনি মুনকাতি (বিচ্ছিন্ন) হাদিস সম্পর্কে আলোচনা করছেন। আর তা হলো: যার সনদের যেকোনো স্থান থেকে একজন বর্ণনাকারী (রাবি) বিলুপ্ত হয়েছে; চাই তা সনদের শুরু থেকে হোক বা শেষ থেকে অথবা মধ্যভাগ থেকে।</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٢٦</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-27" data-page="27" data-printed-page="٢٧">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 27 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٢٧</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مُتُونِ طَالِبِ الْعِلْمِ</span>
+                                  <span>٢٧</span>
+                                </div>
+                          <div class="arabic-text"><div class="verse">
+١٨- وَالْمُعْضَلُ السَّاقِطُ مِنْهُ اثْنَانِ ... وَمَا أَتَى مُدَلَّسًا نَوْعَانِ<br>
+١٩- اَلْأَوَّلُ اَلْإِسْقَاطُ لِلشَّيْخِ وَأَنْ ... يَنْقُلَ عَمَّنْ فَوْقَهُ بِعَنْ وَأَنْ<br>
+٢٠- وَالثَّانِ لَا يُسْقِطُهُ لَكِنْ يَصِفُ ... أَوْصَافَهُ بِمَا بِهِ لَا يَنْعَرِفُ
+</div>
+<p>قَالَ رَحِمَهُ اللهُ: (وَالْمُعْضَلُ السَّاقِطُ مِنْهُ اثْنَانِ) يَعْنِي: إِذَا سَقَطَ مِنَ السَّنَدِ رَجُلَانِ سَوَاءً فِي أَوَّلِهِ أَوْ آخِرِهِ أَوْ فِي وَسَطِهِ؛ فَإِنَّهُ يُسَمَّى حَدِيثًا مُعْضَلًا، وَيُسَمَّى أَيْضًا حَدِيثًا مُنْقَطِعًا.</p>
+<p>وَإِذَا كَانَ الْإِسْقَاطُ فِي آخِرِهِ أَيْضًا: يُسَمَّى مُعْضَلًا مُنْقَطِعًا، وَيُسَمَّى أَيْضًا مُرْسَلًا، فَإِذَا أَرْسَلَهُ التَّابِعِيُّ فَأَسْقَطَ الصَّحَابِيَّ وَأَسْقَطَ مَنْ قِبَلَ الصَّحَابِيِّ: فَيُسَمَّى حَدِيثًا مُعْضَلًا وَمُنْقَطِعًا وَمُرْسَلًا.</p>
+<p>ثُمَّ قَالَ: (وَمَا أَتَى مُدَلَّسًا نَوْعَانِ) هَذَا الْحَدِيثُ الْمُدَلَّسُ، وَالرَّاوِي الْمُدَلِّسُ وَالْحَدِيثُ الْمُدَلَّسُ نَوْعَانِ:</p>
+<p>اَلنَّوْعُ اَلْأَوَّلُ: أَنْ يَرْوِيَ عَمَّنْ فَوْقَهُ بِـ "أَنَّ" وَ "عَنْ"، مِثْلُ: أَنْ يَقُولَ الرَّاوِي: عَنْ فُلَانٍ، وَيُسْقِطَ شَيْخَهُ، وَيُوهِمَ النَّاسَ أَوْ يُدَلِّسَ عَلَيْهِمْ بِأَنَّهُ قَدْ أَدْرَكَ شَيْخَ شَيْخِهِ، وَهَذَا نَوْعُ تَدْلِيسٍ، قَالَ عَنْهُ الْمُؤَلِّفُ:</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٢٧</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহু মুতূনি ত্বলেবিল ইলম</span>
+                                  <span>٢٧</span>
+                                </div>
+                          <div class="bangla-text"><div class="verse">
+১৮. মু’দাল সেই হাদীস যা থেকে দুই জন রাবী (পরস্পর) বাদ পড়ে, আর যা মুদাল্লাস হিসেবে আসে তা দুই প্রকার।<br>
+১৯. প্রথমটি হলো শাইখকে (নিজ উস্তাদকে) বাদ দেওয়া এবং তাঁর উপরের রাবী থেকে ‘আন্’ (থেকে) এবং ‘আন্না’ (নিশ্চয়ই) শব্দযোগে বর্ণনা করা।<br>
+২০. দ্বিতীয়টি হলো তাকে (উস্তাদকে) বাদ না দেওয়া, বরং তাঁর এমন গুণাবলী উল্লেখ করা যা দ্বারা তাঁকে চেনা যায় না।
+</div>
+<p>তিনি (রহিমাহুল্লাহ) বলেছেন: (وَالْمُعْضَلُ السَّاقِطُ مِنْهُ اثْنَانِ) অর্থাৎ: যখন সনদ বা বর্ণনাসূত্র থেকে দুই জন ব্যক্তি বাদ পড়ে, চাই তা সনদের শুরুতে হোক বা শেষে হোক কিংবা মাঝখানে; তবে তাকে ‘মু’দাল’ হাদীস বলা হয়, এবং একে ‘মুনকাতি’ (বিচ্ছিন্ন) হাদীসও বলা হয়।</p>
+<p>যদি রাবী বিলুপ্তি সনদের শেষেও ঘটে, তবে তাকেও মু’দাল ও মুনকাতি বলা হয়, আবার তাকে ‘মুরসাল’ও বলা হয়। সুতরাং যখন কোনো তাবিঈ মুরসাল হিসেবে বর্ণনা করেন এবং সাহাবীকে বাদ দেন এবং সাহাবীর আগের রাবীকেও বাদ দেন, তখন একে মু’দাল, মুনকাতি এবং মুরসাল হাদীস বলা হয়।</p>
+<p>অতঃপর তিনি বলেন: (وَمَا أَتَى مُدَلَّسًا نَوْعَانِ) এটি হলো মুদাল্লাস হাদীস। আর মুদাল্লিস রাবী এবং মুদাল্লাস হাদীস দুই প্রকার:</p>
+<p>প্রথম প্রকার: তাঁর উপরের রাবী থেকে ‘আন্না’ বা ‘আন্’ শব্দ দ্বারা বর্ণনা করা। যেমন: রাবী বলবেন—অমুক থেকে বর্ণিত, আর তিনি তাঁর নিজ উস্তাদকে বাদ দেবেন এবং মানুষদেরকে এই বিভ্রমে ফেলবেন বা তাদের সাথে তাদলীস করবেন যে, তিনি তাঁর উস্তাদের উস্তাদকে পেয়েছেন। এটি এক প্রকার তাদলীস, যার সম্পর্কে লেখক বলেছেন:</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٢٧</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-28" data-page="28" data-printed-page="٢٨">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 28 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٢٨</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مَنْظُومَةِ البَيْقُونِيِّ</span>
+                                  <span>٢٨</span>
+                                </div>
+                          <div class="arabic-text"><div class="verse text-center"><strong>(الأَوَّلُ الإِسْقَاطُ لِلشَّيْخِ وَأَنْ&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;يَنْقُلَ عَمَّنْ فَوْقَهُ بِعَنْ وَأَنْ)</strong></div><p>وَالنَّوْعُ الثَّانِي: أَنْ يَصِفَ أَوْصَافَهُ بِمَا لَا يَنْعَرِفُ، مِثْلَ أَنْ يَقُولَ: حَدَّثَنَا أَبُو عَبْدِ اللَّهِ، يُوهِمُ النَّاسَ أَنَّهُ يَتَحَدَّثُ عَنِ الْإِمَامِ أَحْمَدَ، وَهُوَ رَجُلٌ آخَرُ، أَوْ يَقُولُ حَدَّثَنَا أَبُو عَبْدِ اللَّهِ الْبُخَارِيُّ، وَلَا يَقْصِدُ صَاحِبَ الصَّحِيحِ؛ وَإِنَّمَا رَجُلٌ آخَرُ، يُوهِمُ النَّاسَ؛ هَذَا نَوْعٌ مِنَ التَّدْلِيسِ، وَقَالَ عَنْهُ الْمُؤَلِّفُ:</p><div class="verse text-center"><strong>(وَالثَّانِ لَا يُسْقِطُهُ لَكِنْ يَصِفْ&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;أَوْصَافَهُ بِمَا بِهِ لَا يَنْعَرِفْ)</strong></div></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٢٨</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহু মানযূমাতিল বাইকূনিইয়্যাহ</span>
+                                  <span>٢٨</span>
+                                </div>
+                          <div class="bangla-text"><div class="verse text-center"><strong>(প্রথম প্রকার হলো শায়খকে বিলোপ করা এবং তাঁর উপরের স্তরের রাবী থেকে 'আন' ও 'আন্না' শব্দযোগে বর্ণনা করা)</strong></div><p>আর দ্বিতীয় প্রকার হলো: রাবী তাঁর শায়খের এমন সব বৈশিষ্ট্য বা নাম উল্লেখ করেন যার মাধ্যমে তাঁকে চেনা যায় না। যেমন সে বলল: 'আমাদের নিকট আবু আব্দুল্লাহ বর্ণনা করেছেন', এতে সে লোকদের মনে এই বিভ্রম সৃষ্টি করতে চায় যে সে ইমাম আহমাদ সম্পর্কে কথা বলছে, অথচ তিনি অন্য কোনো ব্যক্তি। অথবা সে বলল: 'আবু আব্দুল্লাহ আল-বুখারী আমাদের নিকট হাদিস বর্ণনা করেছেন', অথচ সে এর দ্বারা 'সহীহ বুখারী'র সংকলককে উদ্দেশ্য করেনি; বরং অন্য কোনো ব্যক্তিকে বুঝিয়েছে এবং লোকদের বিভ্রান্ত করতে চেয়েছে। এটি এক প্রকার 'তাদলীস' (প্রতারণা)। লেখক এ সম্পর্কে বলেছেন:</p><div class="verse text-center"><strong>(আর দ্বিতীয় প্রকার হলো শায়খকে বিলোপ না করা বরং তাঁকে এমন গুণাবলি দ্বারা বিশেষিত করা যার দ্বারা তাঁকে চেনা যায় না)</strong></div></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٢٨</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-29" data-page="29" data-printed-page="٢٩">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 29 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٢٩</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مُتُونِ طَالِبِ العِلْمِ</span>
+                                  <span>٢٩</span>
+                                </div>
+                          <div class="arabic-text"><div class="verse">
+٢١- وَمَا يُخَالِفُ ثِقَةٌ فِيهِ المَلَا ... فَالشَّاذُّ وَالمَقْلُوبُ قِسْمَانِ تَلَا<br>
+٢٢- إِبْدَالُ رَاوٍ مَا بِرَاوٍ قِسْمُ ... وَقَلْبُ إِسْنَادٍ لِمَتْنٍ قِسْمُ<br>
+٢٣- وَالفَرْدُ مَا قَيَّدْتَهُ بِثِقَةِ ... أَوْ جَمْعٍ أَوْ قَصْرٍ عَلَى رِوَايَةِ<br>
+٢٤- وَمَا بِعِلَّةٍ غُمُوضٍ أَوْ خَفَا ... مُعَلَّلٌ عِنْدَهُمْ قَدْ عُرِفَا
+</div>
+
+<p>قَالَ رَحِمَهُ اللهُ: (وَمَا يُخَالِفُ ثِقَةٌ فِيهِ المَلَا: فَالشَّاذُّ) يَعْنِي: الحَدِيثُ الشَّاذُّ: هُوَ أَنْ يُخَالِفَ الرَّاوِي الثِّقَاتِ أَوْ مَنْ هُوَ أَوْثَقُ مِنْهُ، فَإِذَا خَالَفَ الثِّقَاتِ أَوْ مَنْ هُوَ أَوْثَقُ مِنْهُ؛ فَإِنَّهُ لَا يُؤْخَذُ بِهِ؛ وَإِنَّمَا يُؤْخَذُ بِمَا هُوَ أَوْثَقُ مِنْهُ.</p>
+
+<p>مِثَالُ ذَلِكَ: مَا رَوَاهُ أَبُو دَاوُدَ<sup>١</sup> مِنْ حَدِيثِ عَبْدِ الوَاحِدِ بْنِ زِيَادٍ عَنِ الأَعْمَشِ، عَنْ أَبِي صَالِحٍ، عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللهُ عَنْهُ مَرْفُوعًا: «إِذَا صَلَّى أَحَدُكُمُ الرَّكْعَتَيْنِ قَبْلَ الصُّبْحِ، فَلْيَضْطَجِعْ عَلَى يَمِينِهِ»، فَإِنَّ المَحْفُوظَ رِوَايَتُهُ مِنْ فِعْلِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ لَا مِنْ قَوْلِهِ.</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="arabic-footnotes"><p><sup>١</sup> رَقْمُ (١٢٦١)، بَابُ تَفْرِيعِ أَبْوَابِ التَّطَوُّعِ وَرَكَعَاتِ السُّنةِ، بَابُ الِاضْطِجَاعِ بَعْدَهَا.</p></div>
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٢٩</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শরহে মুতুনি তালেবিল ইলম</span>
+                                  <span>٢٩</span>
+                                </div>
+                          <div class="bangla-text"><div class="verse">
+২১- বিশ্বস্ত বর্ণনাকারী যদি অধিক নির্ভরযোগ্য রাবীগণের বিরোধিতা করেন, তবে তা ‘শায’ (الشاذ); আর ‘মাকলুব’ (المقلوب) দুই প্রকারে বিভক্ত হয়ে পর পর আসে।<br>
+২২- এক বর্ণনাকারীকে অন্য বর্ণনাকারী দ্বারা পরিবর্তন করা এক প্রকার; আর মতন বা মূল পাঠের জন্য সনদ বা সূত্র পরিবর্তন করে দেওয়া অন্য প্রকার।<br>
+২৩- আর ‘ফারদ’ (الفرد) হাদীস হলো যা আপনি নির্দিষ্ট করেছেন কোনো বিশ্বস্ত বর্ণনাকারীর সাথে, অথবা নির্দিষ্ট কোনো জনপদ বা সমষ্টির সাথে কিংবা নির্দিষ্ট কোনো বর্ণনায় সীমাবদ্ধ করার মাধ্যমে।<br>
+২৪- আর সূক্ষ্ম বা অস্পষ্ট কোনো ত্রুটি (ইল্লত) যুক্ত হাদীসকে মুহাদ্দিসগণের নিকট ‘মুআল্লাল’ (المعلل) হিসেবে অভিহিত করা হয়।
+</div>
+
+<p>শায়খ (রহিমাহুল্লাহ) বলেন: (وَمَا يُخَالِفُ ثِقَةٌ فِيهِ المَلَا: فَالشَّاذُّ) অর্থাৎ: ‘শায’ হাদীস হলো—কোনো বর্ণনাকারী যদি তার চেয়ে অধিক নির্ভরযোগ্য রাবীগণের অথবা অধিক বিশ্বস্ত কারো বিরোধিতা করেন। সুতরাং যদি তিনি নির্ভরযোগ্য রাবীগণের বা অধিক নির্ভরযোগ্য কারো বিরোধিতা করেন, তবে তা গ্রহণ করা হবে না; বরং যা অধিক নির্ভরযোগ্য কেবল সেটিই গ্রহণ করা হবে।</p>
+
+<p>এর উদাহরণ হলো: যা আবু দাউদ<sup>১</sup> আব্দুল ওয়াহিদ ইবনে যিয়াদ সূত্রে আমাশ থেকে, তিনি আবু সালিহ থেকে, তিনি আবু হুরায়রা (রাযিয়াল্লাহু আনহু) থেকে মারফু’ হিসেবে বর্ণনা করেছেন: “তোমাদের কেউ যখন ফজরের পূর্বের দুই রাকাত (সুন্নত) সালাত আদায় করে, তখন সে যেন তার ডান পার্শ্বে কাত হয়ে শুয়ে পড়ে।” অথচ সংরক্ষিত (সহীহ) বর্ণনা অনুযায়ী এটি ছিল নবী (সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম)-এর আমল (নিজের কাজ), তাঁর মৌখিক নির্দেশ নয়।</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="bangla-footnotes"><p><sup>১</sup> হাদীস নং (১২৬১), নফল সালাতের বিবিধ অধ্যায় ও সুন্নাত রাকাতসমূহ পরিচ্ছেদ, এর পরবর্তী ‘ডান কাতে শোয়া’ অনুচ্ছেদ।</p></div>
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٢٩</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-30" data-page="30" data-printed-page="٣٠">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 30 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٣٠</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مَنْظُومَةِ الْبَيْقُونِيِّ</span>
+                                  <span>٣٠</span>
+                                </div>
+                          <div class="arabic-text"><p>وَانْفَرَدَ عَبْدُ الْوَاحِدِ بِهَذَا اللَّفْظِ.</p><p>ثُمَّ قَالَ: (<strong>وَالْمَقْلُوبُ قِسْمَانِ تَلَا</strong>) يَذْكُرُ رَحِمَهُ اللهُ الْحَدِيثَ الْمَقْلُوبَ، وَالْحَدِيثُ الْمَقْلُوبُ يَنْقَسِمُ إِلَى قِسْمَيْنِ:</p><p>الْقِسْمُ الْأَوَّلُ: قَالَ: (<strong>إِبْدَالُ رَاوٍ مَا بِرَاوٍ</strong>) فَبَدَلًا مِنْ أَنْ يَقُولَ: حَدَّثَنَا مَالِكٌ يَقُولُ: حَدَّثَنَا نَافِعٌ؛ هَذَا إِبْدَالٌ.</p><p>وَالْقِسْمُ الثَّانِي: قَالَ: (<strong>وَقَلْبُ إِسْنَادٍ لِمَتْنٍ</strong>) أَيْ: يَقْلِبُ إِسْنَادَ هَذَا الْحَدِيثِ، وَيَذْكُرُ لَهُ إِسْنَادًا آخَرَ، هَذَا يُسَمَّى حَدِيثًا مَقْلُوبًا.</p><p>أَوْ يُقْلَبُ الْمَتْنُ أَيْضًا؛ هَذَا يُسَمَّى حَدِيثًا مَقْلُوبًا، مِثْلُ: «وَرَجُلٌ تَصَدَّقَ صَدَقَةً بِشِمَالِهِ فَأَخْفَاهَا حَتَّى لَا تَعْلَمَ يَمِينُهُ»، وَالْأَصْلُ: «وَرَجُلٌ تَصَدَّقَ، أَخْفَى حَتَّى لَا تَعْلَمَ شِمَالُهُ مَا تُنْفِقُ يَمِينُهُ»<sup>(١)</sup>، فَقَلَبَ الرَّاوِي، وَقَالَ: الشِّمَالُ بَدَلَ الْيَمِينِ.</p><div class="verse"><p>ثُمَّ قَالَ: (<strong>وَالْفَرْدُ مَا قَيَّدْتَهُ بِثِقَةٍ &nbsp;&nbsp;&nbsp; أَوْ جَمْعٍ أَوْ قَصْرٍ عَلَى رِوَايَةِ</strong>)</p></div><p>(<strong>وَالْفَرْدُ مَا قَيَّدْتَهُ بِثِقَةٍ</strong>) يَعْنِي: إِذَا كَانَ الرَّاوِي الثِّقَةُ تَفَرَّدَ بِالْحَدِيثِ.</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="arabic-footnotes"><p><sup>(١)</sup> رَوَاهُ الْبُخَارِيُّ، كِتَابُ الْأَذَانِ، بَابُ مَنْ جَلَسَ فِي الْمَسْجِدِ يَنْتَظِرُ الصَّلَاةَ وَفَضْلِ الْمَسَاجِدِ، رَقْمُ (٦٦٠)، وَمُسْلِمٌ، كِتَابُ الزَّكَاةِ، بَابُ فَضْلِ إِخْفَاءِ الصَّدَقَةِ، رَقْمُ (١٠٣١)، مِنْ حَدِيثِ أَبِي هُرَيْرَةَ رَضِيَ اللهُ عَنْهُ.</p></div>
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٣٠</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহু মানযুমাতিল বাইকুনি</span>
+                                  <span>٣٠</span>
+                                </div>
+                          <div class="bangla-text"><p>এবং আব্দুল ওয়াহেদ এই শব্দে একক বর্ণনা করেছেন।</p><p>অতঃপর তিনি বলেন: (<strong>وَالْمَقْلُوبُ قِسْمَانِ تَلَا</strong>) 'আর মাকলুব (উল্টানো হাদিস) ধারাবাহিকভাবে দুই প্রকার'। তিনি (রহি.) এখানে মাকলুব হাদিসের আলোচনা করছেন। মাকলুব হাদিস দুই ভাগে বিভক্ত:</p><p>প্রথম প্রকার: তিনি বলেন: (<strong>إِبْدَالُ رَاوٍ مَا بِرَاوٍ</strong>) 'এক বর্ণনাকারীর স্থলে অন্য বর্ণনাকারীকে আনা'। যেমন— 'হাদ্দাসানা মালিক' বলার পরিবর্তে 'হাদ্দাসানা নাফে' বলা; এটি হলো বর্ণনাকারীর পরিবর্তন (ইবদাল)।</p><p>দ্বিতীয় প্রকার: তিনি বলেন: (<strong>وَقَلْبُ إِسْنَادٍ لِمَتْنٍ</strong>) 'কোনো মতনের জন্য সনদ পরিবর্তন করা'। অর্থাৎ কোনো হাদিসের সনদ উল্টে দেওয়া এবং তার জন্য অন্য একটি সনদ উল্লেখ করা; একে মাকলুব হাদিস বলা হয়।</p><p>অথবা কখনও মতনকেও (হাদিসের মূল পাঠ) উল্টে দেওয়া হয়; এটিকেও মাকলুব হাদিস বলা হয়। যেমন— ‘এবং এমন এক ব্যক্তি যে তার বাম হাতে দান করে এবং তা গোপন করে যাতে তার ডান হাত তা না জানতে পারে’। অথচ মূল কথা হলো: ‘এবং এমন এক ব্যক্তি যে দান করেছে এবং তা এমনভাবে গোপন রেখেছে যে তার ডান হাত যা খরচ করছে তা তার বাম হাত জানতে পারেনি’<sup>১</sup>। এখানে বর্ণনাকারী ওলটপালট করে ফেলেছেন এবং ডান হাতের পরিবর্তে বাম হাত উল্লেখ করেছেন।</p><div class="verse"><p>অতঃপর তিনি বলেন: (<strong>وَالْفَرْدُ مَا قَيَّدْتَهُ بِثِقَةٍ &nbsp;&nbsp;&nbsp; أَوْ جَمْعٍ أَوْ قَصْرٍ عَلَى رِوَايَةِ</strong>) 'আর ফারদ (একক হাদিস) হলো তা, যাকে তুমি কোনো বিশ্বস্ত বর্ণনাকারী অথবা কোনো সমষ্টির সাথে বা বিশেষ কোনো বর্ণনার সাথে সীমাবদ্ধ করেছ'।</p></div><p>(<strong>وَالْفَرْدُ مَا قَيَّدْتَهُ بِثِقَةٍ</strong>) অর্থাৎ: যখন কোনো বিশ্বস্ত রাবী কোনো হাদিস এককভাবে বর্ণনা করেন।</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="bangla-footnotes"><p><sup>১</sup> বুখারি (৬৬০), আজান অধ্যায়, পরিচ্ছেদ: যে ব্যক্তি সালাতের অপেক্ষায় মসজিদে বসে থাকে এবং মসজিদের ফজিলত; মুসলিম (১০৩১), জাকাত অধ্যায়, পরিচ্ছেদ: দান গোপন করার ফজিলত; আবু হুরায়রা (রা.) বর্ণিত হাদিস থেকে।</p></div>
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٣٠</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-31" data-page="31" data-printed-page="٣١">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 31 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٣١</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مُتُونِ طَالِبِ الْعِلْمِ</span>
+                                  <span>٣١</span>
+                                </div>
+                          <div class="arabic-text"><p>عَنْ غَيْرِهِ مِنَ الثِّقَاتِ؛ فَيُسَمَّى حَدِيثاً فَرْداً.</p><p><strong>(أَوْ جَمْعٍ أَوْ قَصْرٍ عَلَى رِوَايَةٍ)</strong> أَيْ: إِذَا كَانَ هَذَا الْحَدِيثُ مَقْصُوراً عَلَى وَاحِدٍ، أَوْ كَانَ مَقْصُوراً عَلَى بَلْدَةٍ - لَمْ يَرْوِهِ إِلَّا أَهْلُ الشَّامِ، أَوْ لَمْ يَرْوِهِ إِلَّا أَهْلُ الْحِجَازِ -؛ نَقُولُ: هَذَا حَدِيثٌ فَرْدٌ؛ يَعْنِي: مُخْتَصٌّ بِهَؤُلَاءِ.</p><p>ثُمَّ قَالَ: <span style="color: #cc0066;">(وَمَا بِعِلَّةٍ غُمُوضٍ أَوْ خَفَا ... مُعَلَّلٌ عِنْدَهُمُ قَدْ عُرِفَا)</span></p><p>يَعْنِي: الْحَدِيثَ الْمُعَلَّلَ أَوِ الْمَعْلُولَ: هُوَ مَا كَانَ فِيهِ عِلَّةٌ خَفِيَّةٌ لَا يَعْلَمُهَا إِلَّا أَهْلُ الْعِلْمِ بِمُصْطَلَحِ الْحَدِيثِ، أَوْ أَهْلُ الرِّجَالِ.</p><p>مِثَالُ ذَلِكَ: دُعَاءُ دُخُولِ السُّوقِ: «مَنْ دَخَلَ السُّوقَ فَقَالَ: لَا إِلَهَ إِلَّا اللَّهُ، وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ حَيٌّ لَا يَمُوتُ، بِيَدِهِ الْخَيْرُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ؛ كَتَبَ اللَّهُ لَهُ أَلْفَ أَلْفِ حَسَنَةٍ، وَمَحَا عَنْهُ أَلْفَ أَلْفِ سَيِّئَةٍ، وَرَفَعَ لَهُ أَلْفَ أَلْفِ دَرَجَةٍ»<sup>(١)</sup>؛ هَذَا حَدِيثٌ مَعْلُولٌ.</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="arabic-footnotes"><p><sup>(١)</sup> رَوَاهُ التِّرْمِذِيُّ، أَبْوَابُ الدَّعَوَاتِ، بَابُ مَا يَقُولُ إِذَا دَخَلَ السُّوقَ، رَقْم (٣٤٢٨)، مِنْ حَدِيثِ ابْنِ عُمَرَ رَضِيَ اللَّهُ عَنْهُمَا.</p></div>
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٣١</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">ইলম অন্বেষণকারীর পাঠ্যপুস্তকের ব্যাখ্যা</span>
+                                  <span>٣١</span>
+                                </div>
+                          <div class="bangla-text"><p>(নির্ভরযোগ্য অন্য রাবীদের থেকে ভিন্নভাবে বর্ণনা করেন;) তখন একে 'হাদীসে ফারদ' বলা হয়।</p><p><strong>(অথবা কোনো জামাআত বা বর্ণনার ওপর সীমাবদ্ধ হওয়া)</strong> অর্থাৎ: যখন এই হাদীসটি একজনের ওপর সীমাবদ্ধ হয়, অথবা কোনো নির্দিষ্ট শহরের ওপর সীমাবদ্ধ হয় - যেমন সিরিয়াবাসী ছাড়া অন্য কেউ তা বর্ণনা করেনি, অথবা হিজাযবাসী ছাড়া অন্য কেউ তা বর্ণনা করেনি -; আমরা বলি: এটি 'হাদীসে ফারদ'; অর্থাৎ: এটি শুধুমাত্র তাদের সাথে সংশ্লিষ্ট।</p><p>অতঃপর তিনি (নাযেম) বলেন: <span style="color: #cc0066;">(যা কোনো অস্পষ্ট বা লুকায়িত ত্রুটির কারণে সমস্যাযুক্ত, তাদের নিকট তা 'মুআল্লাল' হিসেবে পরিচিত)</span></p><p>অর্থাৎ: 'হাদীসে মুআল্লাল' বা 'মা'লূল' হলো এমন হাদীস যাতে এমন কোনো সূক্ষ্ম ত্রুটি থাকে যা হাদীস শাস্ত্রের পরিভাষা বিশেষজ্ঞ বা রিজাল শাস্ত্রবিদগণ ছাড়া অন্য কেউ জানে না।</p><p>এর উদাহরণ হলো: বাজারে প্রবেশের দোআ: "যে ব্যক্তি বাজারে প্রবেশ করে বলবে: 'আল্লাহ ব্যতীত কোনো ইলাহ নেই, তিনি একক, তাঁর কোনো শরীক নেই, রাজত্ব তাঁরই এবং প্রশংসা তাঁরই, তিনি জীবন দান করেন ও মৃত্যু দেন, আর তিনি চিরঞ্জীব - কখনো মৃত্যুবরণ করবেন না, সকল কল্যাণ তাঁরই হাতে এবং তিনি সব কিছুর ওপর ক্ষমতাবান'; আল্লাহ তার জন্য দশ লক্ষ নেকি লিখে দেন, তার দশ লক্ষ পাপ মুছে দেন এবং তার দশ লক্ষ মর্যাদা বৃদ্ধি করেন।"<sup>১</sup>; এটি একটি 'মা'লূল' (ত্রুটিযুক্ত) হাদীস।</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="bangla-footnotes"><p><sup>১</sup> তিরমিযী এটি বর্ণনা করেছেন, দু'আ অধ্যায়, বাজারে প্রবেশের সময় যা বলতে হয় অনুচ্ছেদ, হাদীস নং (৩৪২৮), ইবনে উমর রাযিয়াল্লাহু আনহুমা বর্ণিত হাদীস থেকে।</p></div>
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٣١</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-32" data-page="32" data-printed-page="٣٢">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 32 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٣٢</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مَنْظُومَةِ البَيْقُونِيِّ</span>
+                                  <span>٣٢</span>
+                                </div>
+                          <div class="arabic-text"><p>وَكَذَلِكَ: حَدِيثُ: «مَنْ ذَكَرَ اللَّهَ عَزَّ وَجَلَّ حَتَّىٰ تَطْلُعَ الشَّمْسُ، ثُمَّ صَلَّىٰ رَكْعَتَيْنِ؛ كُتِبَتْ لَهُ كَأَجْرِ عُمْرَةٍ»<sup>(١)</sup>؛ هَذَا حَدِيثٌ مَعْلُولٌ، فَالرَّكْعَتَيْنِ فِي هَذَا الوَقْتِ لَا تَعَادِلُ عُمْرَةً.</p><p>وَكَذَلِكَ: حَدِيثُ: «مَنْ صَلَّىٰ الغَدَاةَ، وَالعِشَاءَ الآخِرَةَ أَرْبَعِينَ لَيْلَةً فِي جَمَاعَةٍ لَا تَفُوتُهُ رَكْعَةٌ كُتِبَتْ لَهُ بَرَاءَتَانِ، بَرَاءَةٌ مِنَ النَّارِ، وَبَرَاءَةٌ مِنَ النِّفَاقِ»<sup>(٢)</sup> هَذَا حَدِيثٌ مَعْلُولٌ، فَالنِّفَاقُ لَا يُمْحَىٰ بِذَلِكَ، وَلَا يُزَالُ مَا فِي النِّفَاقِ الِاعْتِقَادِيِّ بِذَلِكَ، وَكَذَلِكَ النَّارُ لَا تَكْفِي النَّجَاةُ مِنْهَا بِذَلِكَ؛ وَإِنَّمَا يَحْتَاجُ الأَمْرُ إِلَىٰ اعْتِقَادٍ صَحِيحٍ.</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="arabic-footnotes"><p><sup>(١)</sup> رَوَاهُ التِّرْمِذِيُّ، أَبْوَابُ السَّفَرِ، بَابُ ذِكْرِ مَا يُسْتَحَبُّ مِنَ الجُلُوسِ فِي المَسْجِدِ بَعْدَ صَلَاةِ الصُّبْحِ حَتَّىٰ تَطْلُعَ الشَّمْسُ، رَقْمُ (٥٨٦)، مِنْ حَدِيثِ أَنَسٍ رَضِيَ اللَّهُ عَنْهُ، وَلَفْظُهُ: «مَنْ صَلَّىٰ الغَدَاةَ فِي جَمَاعَةٍ، ثُمَّ قَعَدَ يَذْكُرُ اللَّهَ حَتَّىٰ تَطْلُعَ الشَّمْسُ، ثُمَّ صَلَّىٰ رَكْعَتَيْنِ؛ كَانَتْ لَهُ كَأَجْرِ حَجَّةٍ وَعُمْرَةٍ».</p><p><sup>(٢)</sup> رَوَاهُ البَيْهَقِيُّ فِي الشُّعَبِ، الصَّلَاةُ، فَصْلٌ فِي الصَّلَوَاتِ الخَمْسِ فِي جَمَاعَةٍ، رَقْمُ (٢٦١٥)، مِنْ حَدِيثِ أَنَسٍ رَضِيَ اللَّهُ عَنْهُ.</p></div>
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٣٢</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহু মানযুমাতিল বাইকুনি</span>
+                                  <span>٣٢</span>
+                                </div>
+                          <div class="bangla-text"><p>এবং একইভাবে: হাদীস: "যে ব্যক্তি মহান আল্লাহর যিকর করল সূর্য উদিত হওয়া পর্যন্ত, অতঃপর দুই রাআত সালাত আদায় করল; তার জন্য একটি উমরার সওয়াব লেখা হবে"<sup>(১)</sup>; এটি একটি মআলুল (ত্রুটিযুক্ত) হাদীস। সুতরাং এই সময়ের দুই রাআত সালাত একটি উমরার সমতুল্য নয়।</p><p>এবং একইভাবে: হাদীস: "যে ব্যক্তি ফজরের সালাত এবং এশার সালাত টানা চল্লিশ রাত জামাতে আদায় করল এমতাবস্থায় যে তার একটি রাআতও ছুটেনি, তার জন্য দুটি মুক্তি লেখা হবে: জাহান্নাম থেকে মুক্তি এবং নিফাক থেকে মুক্তি"<sup>(২)</sup> এটিও একটি মআলুল হাদীস। কেননা এর দ্বারা নিফাক মিটে যায় না এবং এর দ্বারা ইতিকাদী (বিশ্বাসগত) নিফাকও দূর হয় না। তদ্রূপ এর দ্বারা জাহান্নাম থেকেও নাজাতের জন্য যথেষ্ট হয় না; বরং এই বিষয়টি সঠিক আকিদা বা বিশ্বাসের মুখাপেক্ষী।</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="bangla-footnotes"><p><sup>(১)</sup> তিরমিযী এটি বর্ণনা করেছেন, সফর অধ্যায়, ফজর সালাতের পর সূর্য উদিত হওয়া পর্যন্ত মসজিদে বসে থাকা মুস্তাহাব হওয়া সংক্রান্ত পরিচ্ছেদ, হাদীস নং (৫৮৬), আনাস রাযিয়াল্লাহু আনহু থেকে বর্ণিত। এর শব্দ হলো: "যে ব্যক্তি ফজরের সালাত জামাতে আদায় করল, অতঃপর সূর্য উদিত হওয়া পর্যন্ত বসে আল্লাহর যিকর করল, এরপর দুই রাআত সালাত আদায় করল; তা তার জন্য একটি হজ্জ ও উমরার সওয়াবের সমান হবে।"</p><p><sup>(২)</sup> বায়হাকী এটি আশ-শুআব গ্রন্থে বর্ণনা করেছেন, সালাত অধ্যায়, জামাতে পাঁচ ওয়াক্ত সালাত আদায় সংক্রান্ত পরিচ্ছেদ, হাদীস নং (২৬১৫), আনাস রাযিয়াল্লাহু আনহু থেকে বর্ণিত।</p></div>
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٣٢</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-33" data-page="33" data-printed-page="٣٣">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 33 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٣٣</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مُتُونِ طَالِبِ الْعِلْمِ</span>
+                                  <span>٣٣</span>
+                                </div>
+                          <div class="arabic-text"><div class="verse">
+<p>٢٥- وَذُو اخْتِلَافِ سَنَدٍ أَوْ مَتْنِ ** مُضْطَرِبٌ عِنْدَ أُهَيْلِ الْفَنِّ</p>
+<p>٢٦- وَالْمُدْرَجَاتُ فِي الْحَدِيثِ مَا أَتَتْ ** مِنْ بَعْضِ أَلْفَاظِ الرُّوَاةِ اتَّصَلَتْ</p>
+<p>٢٧- وَمَا رَوَى كُلُّ قَرِينٍ عَنْ أَخِهْ ** مُدَبَّجٌ فَاعْرِفْهُ حَقًّا وَانْتَخِهْ</p>
+<p>٢٨- مُتَّفِقٌ لَفْظًا وَخَطًّا مُتَّفِقْ ** وَضِدُّهُ فِيمَا ذَكَرْنَا الْمُفْتَرِقْ</p>
+<p>٢٩- مُؤْتَلِفٌ مُتَّفِقُ الْخَطِّ فَقَطْ ** وَضِدُّهُ مُخْتَلِفٌ فَاخْشَ الْغَلَطْ</p>
+</div>
+<p>قَالَ رَحِمَهُ اللَّهُ: (وَذُو اخْتِلَافِ سَنَدٍ أَوْ مَتْنِ مُضْطَرِبٌ عِنْدَ أُهَيْلِ الْفَنِّ)</p>
+<p>أَيْ: الْحَدِيثُ الْمُضْطَرِبُ: هُوَ مَا اخْتُلِفَ فِي إِسْنَادِهِ أَوْ فِي مَتْنِهِ.</p>
+<p>وَمَعْنَى اخْتِلَافِ السَّنَدِ: كَأَنْ يَقُولَ: حَدَّثَنَا عُبَيْدُ اللَّهِ، فَمَا تَعْرِفُ هَلْ هُوَ عُبَيْدُ اللَّهِ هَذَا أَوْ عُبَيْدُ اللَّهِ الْآخَرُ.</p>
+<p>ثُمَّ قَالَ:</p>
+<p>(وَالْمُدْرَجَاتُ فِي الْحَدِيثِ مَا أَتَتْ مِنْ بَعْضِ أَلْفَاظِ الرُّوَاةِ اتَّصَلَتْ)</p>
+<p>يَذْكُرُ هُنَا الْحَدِيثَ الْمُدْرَجَ وَهُوَ: مَا أَدْرَجَهُ - يَعْنِي: زَادَهُ - الرَّاوِي مِنْ نَفْسِهِ زِيَادَةً لِلْحَدِيثِ.</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٣٣</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">ইলম অন্বেষণকারীর পাঠ্যপুস্তকসমূহের ব্যাখ্যা</span>
+                                  <span>٣٣</span>
+                                </div>
+                          <div class="bangla-text"><div class="verse">
+<p>২৫. সানাদ বা মাতনের বর্ণনায় যে ইখতিলাফ বা বৈপরীত্য থাকে, হাদীস বিশারদদের নিকট তা ‘মুদতারিব’ নামে পরিচিত।</p>
+<p>২৬. হাদীসের সেই অংশসমূহ হলো ‘মুদরাজাত’ (সংমিশ্রিত), যা রাবীদের কিছু নিজস্ব শব্দ থেকে এসে মূল হাদীসের সাথে মিশে যায়।</p>
+<p>২৭. সমসাময়িক দুইজন রাবী যদি একে অপরের থেকে বর্ণনা করেন, তবে তাকে ‘মুদাব্বাজ’ বলা হয়; তুমি তা সঠিকভাবে জানো এবং চিনে নাও।</p>
+<p>২৮. যা উচ্চারণে ও লেখায় হুবহু এক, তা হলো ‘মুত্তাফিক’; আর আমরা যা উল্লেখ করেছি তার বিপরীত হলো ‘মুফতারিক’।</p>
+<p>২৯. ‘মু’তালিফ’ হলো যা কেবল লেখায় এক; আর এর বিপরীত হলো ‘মুখতালিফ’, সুতরাং ভুল করা থেকে সতর্ক থেকো।</p>
+</div>
+<p>তিনি (রহিমাহুল্লাহ) বলেছেন: (সানাদ বা মাতনের বর্ণনায় যে ইখতিলাফ বা বৈপরীত্য থাকে, হাদীস বিশারদদের নিকট তা ‘মুদতারিব’ নামে পরিচিত)</p>
+<p>অর্থাৎ: ‘মুদতারিব’ হাদীস হলো সেটি, যার সানাদে (সূত্র) অথবা মাতনে (মূল পাঠ) বৈপরীত্য পরিলক্ষিত হয়।</p>
+<p>আর সানাদের বৈপরীত্যের অর্থ হলো: যেমন জনৈক রাবী বললেন: ‘উবায়দুল্লাহ আমাদের নিকট হাদীস বর্ণনা করেছেন’, কিন্তু আপনি বুঝতে পারছেন না যে ইনি কোন উবায়দুল্লাহ—এই ব্যক্তি নাকি অন্য জন।</p>
+<p>অতঃপর তিনি বললেন:</p>
+<p>(হাদীসের সেই অংশসমূহ হলো ‘মুদরাজাত’, যা রাবীদের কিছু নিজস্ব শব্দ থেকে এসে মূল হাদীসের সাথে মিশে যায়)</p>
+<p>তিনি এখানে ‘মুদরাজ’ হাদীস সম্পর্কে আলোচনা করছেন। তা হলো: রাবী নিজের পক্ষ থেকে হাদীসের মধ্যে যা প্রক্ষিপ্ত বা যুক্ত করেছেন (অর্থাৎ অতিরিক্ত বৃদ্ধি করেছেন)।</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٣٣</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-34" data-page="34" data-printed-page="٣٤">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 34 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٣٤</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مَنْظُومَةِ الْبَيْقُونِيِّ</span>
+                                  <span>٣٤</span>
+                                </div>
+                          <div class="arabic-text"><p>مِثَالُ ذٰلِكَ: لَمَّا ذَكَرَ النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ أَنَّ الْوُضُوءَ إِلَى الْمِرْفَقَيْنِ، زَادَ أَبُو هُرَيْرَةَ رَضِيَ اللهُ عَنْهُ إِلَى الْعَضُدِ<sup>(١)</sup>؛ هٰذَا مُدْرَجٌ مِنْهُ.</p><p>وَمِثْلُ: لَمَّا أَقْبَلَ أَهْلُ الْيَمَنِ، قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «قَدْ جَاءَكُمْ أَهْلُ الْيَمَنِ هُمْ أَرَقُّ مِنْكُمْ قُلُوباً»، قَالَ أَنَسٌ<sup>(٢)</sup>: «وَهُمْ أَوَّلُ مَنْ جَاءَ بِالْمُصَافَحَةِ» هٰذِهِ مُدْرَجَةٌ مِنْ قَوْلِ أَنَسٍ رَضِيَ اللهُ عَنْهُ<sup>(٣)</sup>.</p><p>وَكَذٰلِكَ: «كُنْ فِي الدُّنْيَا كَأَنَّكَ غَرِيبٌ أَوْ عَابِرُ سَبِيلٍ»، قَالَ ابْنُ عُمَرَ رَضِيَ اللهُ عَنْهُمَا<sup>(٤)</sup>: «إِذَا أَصْبَحْتَ فَلَا تُحَدِّثْ نَفْسَكَ بِالْمَسَاءِ».</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="arabic-footnotes"><p><sup>(١)</sup> رَوَاهُ مُسْلِمٌ، كِتَابُ الطَّهَارَةِ، بَابُ اسْتِحْبَابِ إِطَالَةِ الْغُرَّةِ وَالتَّحْجِيلِ فِي الْوُضُوءِ، رَقْمُ (٢٤٦)، وَفِيهِ: «ثُمَّ غَسَلَ يَدَهُ الْيُمْنَىٰ حَتَّىٰ أَشْرَعَ فِي الْعَضُدِ، ثُمَّ يَدَهُ الْيُسْرَىٰ حَتَّىٰ أَشْرَعَ فِي الْعَضُدِ»</p><p><sup>(٢)</sup> هُوَ: أَبُو حَمْزَةَ أَنَسُ بْنُ مَالِكِ بْنِ النَّضْرِ بْنِ ضَمْضَمِ بْنِ زَيْدِ بْنِ حَرَامِ بْنِ جُنْدَبِ بْنِ عَامِرِ بْنِ غَنْمِ الْخَزْرَجِيُّ، تُوُفِّيَ سَنَةَ (٩٣هـ). مَعْرِفَةُ الصَّحَابَةِ لِأَبِي نُعَيْمٍ (١/ ٢٣١).</p><p><sup>(٣)</sup> رَوَاهُ أَحْمَدُ فِي الْمُسْنَدِ، رَقْمُ (١٣٦٢٤).</p><p><sup>(٤)</sup> هُوَ: عَبْدُ اللهِ بْنُ عُمَرَ بْنِ الْخَطَّابِ بْنِ نُفَيْلٍ الْقُرَشِيُّ الْعَدَوِيُّ، وُلِدَ سَنَةَ (٣ مِنَ الْبِعْثَةِ)، وَتُوُفِّيَ سَنَةَ (٧٣هـ). الْإِصَابَةُ فِي تَمْيِيزِ الصَّحَابَةِ لِابْنِ حَجَرٍ (٦/ ٢٩٠).</p></div>
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٣٤</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহু মানযূমাতিল বাইকুনী</span>
+                                  <span>٣٤</span>
+                                </div>
+                          <div class="bangla-text"><p>এর উদাহরণ: যখন নবী সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম উল্লেখ করলেন যে ওযু কনুই পর্যন্ত, তখন আবু হুরায়রা রাদিয়াল্লাহু আনহু এর সাথে 'বাহুর উপরিভাগ পর্যন্ত'<sup>(১)</sup> বৃদ্ধি করেছেন; এটি তাঁর পক্ষ থেকে ‘মুদরাজ’ (সংযোজিত)।</p><p>অনুরূপ উদাহরণ: যখন ইয়েমেনবাসীরা আসল, তখন রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম বললেন: ‘তোমাদের কাছে ইয়েমেনবাসীরা এসেছে, তারা তোমাদের চেয়ে অধিক কোমল হৃদয়ের অধিকারী’, তখন আনাস (রা.)<sup>(২)</sup> বললেন: ‘এবং তারাই প্রথম মুসাফাহা (করমর্দন) চালু করেছে।’ এটি আনাস রাদিয়াল্লাহু আনহু-এর উক্তি থেকে ‘মুদরাজ’<sup>(৩)</sup>।</p><p>তেমনিভাবে: ‘দুনিয়াতে এমনভাবে থাকো যেন তুমি একজন অপরিচিত লোক অথবা পথচারী’, ইবনে উমর রাদিয়াল্লাহু আনহুমা<sup>(৪)</sup> (এর সাথে) বলেন: ‘যখন তোমার সকাল হবে, তখন তুমি সন্ধ্যার অপেক্ষা করো না’ (অর্থাৎ নিজেকে বৈকালিক কাজের জন্য প্রস্তুত মনে করো না)।</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="bangla-footnotes"><p><sup>(১)</sup> ইমাম মুসলিম এটি বর্ণনা করেছেন, কিতাবুত তাহারাহ, ওযুতে মুখমণ্ডল ও হাত-পায়ের শুভ্রতা দীর্ঘ করার মুস্তাহাব হওয়ার অধ্যায়, হাদীস নং (২৪৬), সেখানে রয়েছে: ‘অতঃপর তিনি তাঁর ডান হাত ধৌত করলেন এমনকি বাহুর উপরের অংশ পর্যন্ত পৌঁছালেন, তারপর তাঁর বাম হাত ধৌত করলেন এমনকি বাহুর উপরের অংশ পর্যন্ত পৌঁছালেন’।</p><p><sup>(২)</sup> তিনি হলেন: আবু হামযাহ আনাস বিন মালিক বিন আন-নাদর বিন দামদাম বিন যায়েদ বিন হারাম বিন জুনদুব বিন আমির বিন গানম আল-খাযরাজী, তিনি (৯৩ হিজরী) সনে মৃত্যুবরণ করেন। (আবু নুয়াইমের মা’রিফাতুস সাহাবাহ ১/২৩১)।</p><p><sup>(৩)</sup> ইমাম আহমদ মুসনাদে এটি বর্ণনা করেছেন, হাদীস নং (১৩৬২৪)।</p><p><sup>(৪)</sup> তিনি হলেন: আবদুল্লাহ বিন উমর বিন আল-খাত্তাব বিন নুফাইল আল-কুরায়শী আল-আদাবী, তিনি (নবুওয়াতের ৩য়) বছরে জন্মগ্রহণ করেন এবং (৭৩ হিজরী) সনে মৃত্যুবরণ করেন। (ইবনে হাজারের আল-ইসাবাহ ফী তামিযিস সাহাবাহ ৬/২৯০)।</p></div>
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٣٤</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-35" data-page="35" data-printed-page="٣٥">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 35 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٣٥</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مُتُونِ طَالِبِ العِلْمِ</span>
+                                  <span>٣٥</span>
+                                </div>
+                          <div class="arabic-text">«وَإِذَا أَمْسَيْتَ فَلَا تُحَدِّثْ نَفْسَكَ بِالصَّبَاحِ»<sup>(١)</sup>؛ هَذَا مُدْرَجٌ مِنْ قَوْلِ ابْنِ عُمَرَ رَضِيَ اللهُ عَنْهُمَا وَهَكَذَا.<br>ثُمَّ قَالَ: <div class="verse">«وَمَا رَوَى كُلُّ قَرِينٍ عَنْ أَخِهِ ... مُدَبَّجٌ فَاعْرِفْهُ حَقًّا وَانْتَخِهْ»</div><br>يَعْنِي الحَدِيثَ المُدَبَّجَ هُوَ: أَنْ يَرْوِيَ القَرِينُ عَنْ قَرِينِهِ، مِثْلُ: لَوْ رَوَى الإِمَامُ مُسْلِمٌ عَنِ التِّرْمِذِيِّ، فَكِلَاهُمَا أَقْرَانٌ، فَلَوْ رَوَى أَحَدُهُمَا عَنِ الآخَرِ: يُسَمَّى حَدِيثًا مُدَبَّجًا.<br>(فَاعْرِفْهُ حَقًّا وَانْتَخِهْ) يَعْنِي: اعْرِفْ ذَلِكَ وَاضْبِطْهُ.<br>قَالَ: <div class="verse">«مُتَّفِقٌ لَفْظًا وَخَطًّا مُتَّفِقْ ... وَضِدُّهُ فِيمَا ذَكَرْنَا المُفْتَرِقْ»</div><br>هَذَا المُتَّفِقُ وَالمُفْتَرِقُ، وَهُوَ: إِذَا كَانَتْ أَسْمَاءُ الأَشْخَاصِ لَفْظُهَا وَخَطُّهَا وَاحِدًا لَمْ يَخْتَلِفْ فِي ذَلِكَ -مُتَّفِقًا-، مُفْتَرِقًا مِنْ حَيْثُ الأَشْخَاصُ.<br><div class="verse">«مُؤْتَلِفٌ مُتَّفِقُ الخَطِّ فَقَطْ ... وَضِدُّهُ مُخْتَلِفٌ فَاخْشَ الغَلَطْ»</div><br>أَيْ: إِذَا كَانَ الخَطُّ وَاحِدًا، لَكِنَّ النُّطْقَ يَخْتَلِفُ، مِثْلُ: «الدَّيْنُ» وَ«الدِّينُ»، فَالْكَلِمَةُ وَاحِدَةٌ لَكِنَّ النُّطْقَ يَخْتَلِفُ، فَيُسَمَّى المُؤْتَلِفَ.<br>وَقَوْلُهُ: (وَضِدُّهُ) أَيْ: مِثْلُ المُؤْتَلِفِ وَهُوَ المُخْتَلِفُ فِي اللَّفْظِ.</div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="arabic-footnotes"><p><sup>١</sup> رَوَاهُ التِّرْمِذِيُّ، أَبْوَابُ الزُّهْدِ، بَابُ مَا جَاءَ فِي قِصَرِ الأَمَلِ، رقم (٢٣٣٣).</p></div>
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٣٥</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহু মুতুনি ত্বলিবিিল ইলম</span>
+                                  <span>٣٥</span>
+                                </div>
+                          <div class="bangla-text">“যখন তুমি সন্ধ্যায় উপনীত হবে, তখন সকালের জন্য নিজের সাথে কথা বলো না (আশা করো না)”<sup>১</sup>; এটি ইবনে উমর (রাযিআল্লাহু আনহুমা)-এর উক্তি থেকে একটি অনুপ্রবেশিত (মুদরাজ) অংশ এবং এই রূপেই বিষয়টি।<br>এরপর তিনি (নাযেম) বলেন:<br><div class="verse">“আর সমসাময়িক দুই সাথী যখন একে অপরের থেকে বর্ণনা করেন, তবে তা ‘মুদাব্বাজ’; সুতরাং তুমি তা সঠিকভাবে জানো এবং নির্বাচন করো।”</div><br>অর্থাৎ মুদাব্বাজ হাদিস হলো: কোনো রাবী তার সমসাময়িক (কারীন) কারো থেকে হাদিস বর্ণনা করা। যেমন: যদি ইমাম মুসলিম ইমাম তিরমিজি থেকে বর্ণনা করেন; যেহেতু তাঁরা উভয়ই সমসাময়িক। সুতরাং তাঁদের একজন যদি অন্যজন থেকে বর্ণনা করেন তবে তাকে ‘মুদাব্বাজ’ হাদিস বলা হয়।<br>(فَاعْرِفْهُ حَقًّا وَانْتَخِهْ) অর্থাৎ: এটি জানো এবং আয়ত্ত করো।<br>তিনি বলেন:<br><div class="verse">“উচ্চারণ ও লেখায় যা এক তাকে বলে ‘মুত্তাফেক’, আর আমরা যা আলোচনা করলাম তার বিপরীতে যা আছে তা হলো ‘মুফতারায়েক’।”</div><br>এটিই হলো ‘মুত্তাফেক’ এবং ‘মুফতারায়েক’। আর তা হলো: যখন ব্যক্তিদের নামসমূহ উচ্চারণে ও লেখায় হুবহু এক হয় এবং তাতে কোনো পার্থক্য থাকে না, তখন তা ‘মুত্তাফেক’। আর ব্যক্তিদের পরিচয়ের দিক থেকে যখন তারা ভিন্ন হয়, তখন তা ‘মুফতারায়েক’।<br><div class="verse">“‘মু'তালিফ’ কেবল লেখার দিক থেকে অভিন্ন হয়, আর এর বিপরীত হলো ‘মুখতালিফ’; সুতরাং ভুল করা থেকে সতর্ক থাকো।”</div><br>অর্থাৎ: যখন লেখ্যরূপ (হরফের কাঠামো) এক হয়, কিন্তু উচ্চারণ ভিন্ন হয়। যেমন: «الدَّيْنُ» (আদ-দাইন - ঋণ) এবং «الدِّينُ» (আদ-দীন - ধর্ম)। এখানে শব্দটি লেখায় এক হলেও উচ্চারণে ভিন্ন, তাই একে ‘মু'তালিফ’ বলা হয়।<br>আর তাঁর কথা (وَضِدُّهُ) অর্থাৎ: মু'তালিফ-এর মতোই, যা উচ্চারণে ভিন্ন (মুখতালিফ)।</div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="bangla-footnotes"><p><sup>১</sup> এটি তিরমিজি বর্ণনা করেছেন, কিতাবুয যুহদ, কাসরুল আমাল পরিচ্ছেদ, হাদিস নং (২৩৩৩)।</p></div>
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٣٥</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-36" data-page="36" data-printed-page="٣٦">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 36 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٣٦</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مَنْظُومَةِ الْبَيْقُونِيِّ</span>
+                                  <span>٣٦</span>
+                                </div>
+                          <div class="arabic-text"><p>(مُخْتَلِفٌ) أَيْ: مُسَمًّى بِذَلِكَ، وَمُرَادُهُ: أَنَّ الْحَدِيثَ الَّذِي يَكُونُ كَذَلِكَ يُسَمَّى بِالْمُؤْتَلِفِ وَالْمُخْتَلِفِ فَهُوَ قِسْمٌ وَاحِدٌ.</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٣٦</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহু মানযুমাতিল বাইকুনি</span>
+                                  <span>٣٦</span>
+                                </div>
+                          <div class="bangla-text"><p>(মুখতালিফ) অর্থাৎ: এ নামে অভিহিত। আর তাঁর (গ্রন্থকারের) উদ্দেশ্য হলো: যে হাদীসের বৈশিষ্ট্য এমন হবে তাকে ‘মু’তালিফ ও মুখতালিফ’ বলা হয়; সুতরাং এটি একটি একক প্রকার বা পরিচ্ছেদ।</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٣٦</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-37" data-page="37" data-printed-page="٣٧">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 37 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٣٧</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مُتُوْنِ طَالِبِ الْعِلْمِ</span>
+                                  <span>٣٧</span>
+                                </div>
+                          <div class="arabic-text"><div class="verse">
+<p>٣٠- وَالْمُنْكَرُ الْفَرْدُ بِهِ رَاوٍ غَدَا &nbsp;&nbsp; تَعْدِيلُهُ لَا يَحْمِلُ التَّفَرُّدَا</p>
+<p>٣١- مَتْرُوكُهُ مَا وَاحِدٌ بِهِ انْفَرَدْ &nbsp;&nbsp; وَأَجْمَعُوا لِضَعْفِهِ فَهُوَ يُرَدْ</p>
+<p>٣٢- وَالْكَذِبُ الْمُخْتَلَقُ الْمَصْنُوعُ &nbsp;&nbsp; عَلَى النَّبِيِّ فَذَلِكَ الْمَوْضُوعُ</p>
+</div>
+<p>قَالَ رَحِمَهُ اللَّهُ: (وَالْمُنْكَرُ الْفَرْدُ بِهِ رَاوٍ غَدَا &nbsp;&nbsp; تَعْدِيلُهُ لَا يَحْمِلُ التَّفَرُّدَا)</p>
+<p>هَذَا الْحَدِيثُ الْمُنْكَرُ وَهُوَ: مَا خَالَفَ الْمَعْرُوفَ.</p>
+<p>وَعِنْدَنَا الشَّاذُّ وَالْمَعْرُوفُ وَالْمُنْكَرُ، فَالْمُنْكَرُ مُقَابِلُ الْمَعْرُوفِ،</p>
+<p>وَحَتَّى لَا تَنْسَاهَا قُلْ: الْأَمْرُ بِالْمَعْرُوفِ وَالنَّهْيُ عَنِ الْمُنْكَرِ.</p>
+<p>وَالْمُنْكَرُ: مَا خَالَفَ فِيهِ الْحَدِيثُ الضَّعِيفُ الصَّحِيحَ؛ فَنَقُولُ: هَذَا حَدِيثٌ مُنْكَرٌ، وَإِذَا خَالَفَ الثِّقَةُ مَنْ هُوَ أَوْثَقُ مِنْهُ؛ نَقُولُ: هَذَا شَاذٌّ، وَالْحَدِيثُ الْمَعْرُوفُ: مَا كَانَ الرَّاوِي فِيهِ صَحِيحاً، وَالْمُنْكَرُ: مَا كَانَ الرَّاوِي فِيهِ ضَعِيفاً.</p>
+<p><strong>(مَتْرُوكُهُ مَا وَاحِدٌ بِهِ انْفَرَدْ &nbsp;&nbsp; وَأَجْمَعُوا لِضَعْفِهِ فَهُوَ يُرَدْ)</strong></p>
+<p>أَيْ: الْحَدِيثُ الْمَتْرُوكُ: هُوَ مَا انْفَرَدَ بِهِ وَاحِدٌ، وَأَجْمَعُوا أَنَّهُ</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٣٧</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহু মুতুনি ত্বলিবিিল ইলম</span>
+                                  <span>٣٧</span>
+                                </div>
+                          <div class="bangla-text"><div class="verse">
+<p>৩০- আর ‘মুনকার’ হলো এমন একক (হাদিস), যার রাবীর নির্ভরযোগ্যতা তার একাকী বর্ণনা করার ভার বহনে সক্ষম নয়।</p>
+<p>৩১- ‘মাতরুক’ হলো সেই হাদিস, যা বর্ণনায় কোনো একজন একক হয়ে পড়েছেন এবং তার দুর্বলতার ব্যাপারে সকলে একমত হয়েছেন, তাই তা প্রত্যাখ্যান করা হবে।</p>
+<p>৩২- আর যা মিথ্যে উদ্ভাবিত ও বানোয়াটভাবে রাসূলুল্লাহ ﷺ-এর নামে চালানো হয়, তা-ই হলো ‘মাওযূ’ (জাল হাদিস)।</p>
+</div>
+<p>তিনি (রাহিমাহুল্লাহ) বলেছেন: (আর ‘মুনকার’ হলো এমন একক হাদিস, যার রাবীর নির্ভরযোগ্যতা তার একাকী বর্ণনা করার ভার বহনে সক্ষম নয়)</p>
+<p>এটি ‘আল-হাদিসুল মুনকার’, যা হলো: যা ‘মারূফ’ বা সুপরিচিত বর্ণনার বিপরীত।</p>
+<p>আমাদের নিকট রয়েছে ‘শায’ (বিচ্যুতি), ‘মারূফ’ (সুপরিচিত) এবং ‘মুনকার’ (অস্বীকৃত)। সুতরাং মুনকার হলো মারূফের বিপরীত,</p>
+<p>আর যাতে ভুলে না যান সেজন্য বলুন: ‘আল-আমর বিল মারূফ’ (সৎ কাজের আদেশ) এবং ‘আন-নাহি আনিল মুনকার’ (অসৎ কাজে নিষেধ)।</p>
+<p>আর মুনকার হলো: যেখানে দুর্বল রাবীর বর্ণিত হাদিস সহীহ হাদিসের বিরোধিতা করে; তখন আমরা বলি: এটি মুনকার হাদিস। আর যদি কোনো নির্ভরযোগ্য (সিকাহ) রাবী তার চেয়েও অধিক নির্ভরযোগ্য রাবীর বিরোধিতা করেন; তখন আমরা বলি: এটি ‘শায’। আর ‘মারূফ’ হাদিস হলো: যাতে রাবী সহীহ (নির্ভরযোগ্য) হন, আর ‘মুনকার’ হলো: যাতে রাবী যয়ীফ (দুর্বল) হন।</p>
+<p><strong>(‘মাতরুক’ হলো সেই হাদিস, যা বর্ণনায় কোনো একজন একক হয়ে পড়েছেন এবং তার দুর্বলতার ব্যাপারে সকলে একমত হয়েছেন, তাই তা প্রত্যাখ্যান করা হবে)</strong></p>
+<p>অর্থাৎ: ‘মাতরুক’ হাদিস হলো: যা বর্ণনায় কোনো একজন একক হয়ে পড়েছেন এবং উলামাগণ একমত হয়েছেন যে,</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٣٧</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-38" data-page="38" data-printed-page="٣٨">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 38 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٣٨</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مَنْظُومَةِ البَيْقُونِيِّ</span>
+                                  <span>٣٨</span>
+                                </div>
+                          <div class="arabic-text"><p>ضَعِيفٌ؛ لِذَلِكَ يُرَدُّ.</p><div class="verse"> (وَالكَذِبُ الْمُخْتَلَقُ الْمَصْنُوعُ &nbsp;&nbsp;&nbsp; عَلَى النَّبِيِّ فَذَلِكَ الْمَوْضُوعُ) </div><p>يَعْنِي: الحَدِيثُ الْمَوْضُوعُ هُوَ: الكَذِبُ الْمُخْتَلَقُ عَلَى النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، مِثْلُ: «النَّظَافَةُ مِنَ الإِيمَانِ»، هَذَا لَمْ يَصِحَّ عَنِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، وَحَدِيثُ: «اطْلُبُوا العِلْمَ وَلَوْ فِي الصِّينِ»، كَذَلِكَ حَدِيثٌ مَوْضُوعٌ، وَهَكَذَا.</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٣٨</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহু মানজুমাতিল বাইকুনিয়্যাহ</span>
+                                  <span>٣٨</span>
+                                </div>
+                          <div class="bangla-text"><p>[এটি] যয়ীফ বা দুর্বল; সেই কারণেই তা প্রত্যাখ্যান করা হয়।</p><div class="verse"> (নবী সাল্লাল্লাহু আলাইহি ওয়াসাল্লামের নামে তৈরিকৃত ও বানোয়াট মিথ্যাই হলো মাওযু বা জাল হাদিস।) </div><p>অর্থাৎ: মাওযু হাদিস হলো সেই মিথ্যা যা নবী সাল্লাল্লাহু আলাইহি ওয়াসাল্লামের নামে উদ্ভাবন ও আরোপ করা হয়েছে। যেমন: “পবিত্রতা ঈমানের অঙ্গ”, এটি নবী সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম হতে প্রমাণিত নয়। তদ্রূপ: “জ্ঞান অন্বেষণ করো যদিও তা চীন দেশে হয়”—এই হাদিসটিও একটি মাওযু বা জাল হাদিস। এভাবেই [অন্যান্য জাল হাদিসগুলোও চেনা যায়]।</p></div>
+                        </div>
+                        <div>
+                          
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٣٨</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                
+
+                  <article class="page" id="pdf-page-39" data-page="39" data-printed-page="٣٩">
+                    <div class="page-header">
+                      <span>পৃষ্ঠা 39 (482 × 680px)</span>
+                      <span class="printed-page-num">বইয়ের পৃষ্ঠা: ٣٩</span>
+                    </div>
+                    <div class="side-by-side">
+                      <div class="col-source source-rtl" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header" dir="rtl">
+                                  <span class="book-header-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif">شَرْحُ مُتُونِ طَالِبِ الْعِلْمِ</span>
+                                  <span>٣٩</span>
+                                </div>
+                          <div class="arabic-text"><div class="verse"><p>٣٣- وَقَدْ أَتَتْ كَالْجَوْهَرِ الْمَكْنُونِ&nbsp;&nbsp;&nbsp;&nbsp;سَمَّيْتُهَا «مَنْظُومَةَ الْبَيْقُونِي»</p><p>٣٤- فَوْقَ الثَّلَاثِينَ بِأَرْبَعٍ أَتَتْ&nbsp;&nbsp;&nbsp;&nbsp;أَبْيَاتُهَا ثُمَّ بِخَيْرٍ خُتِمَتْ</p></div><p>قَالَ رَحِمَهُ اللهُ: (<strong>وَقَدْ أَتَتْ كَالْجَوْهَرِ الْمَكْنُونِ</strong>) أَيْ: الْمَصُونُ الْمَحْفُوظُ<sup>(١)</sup>، (<strong>سَمَّيْتُهَا «مَنْظُومَةَ الْبَيْقُونِي»</strong>) سَمَّاهَا عَلَى اسْمِهِ رَحِمَهُ اللهُ.</p><p>(<strong>فَوْقَ الثَّلَاثِينَ بِأَرْبَعٍ أَتَتْ&nbsp;&nbsp;&nbsp;&nbsp;أَبْيَاتُهَا ثُمَّ بِخَيْرٍ خُتِمَتْ</strong>)</p><p>يَعْنِي: عَدَدُهَا أَرْبَعَةٌ وَثَلَاثُونَ (٣٤) بَيْتًا.</p><p>وَيَكُونُ الْمُصَنِّفُ رَحِمَهُ اللهُ قَدِ انْتَهَى مِنْ هَذِهِ الْمَنْظُومَةِ الْجَامِعَةِ لِعِدَّةِ أَقْسَامٍ مِنْ أَقْسَامِ الْحَدِيثِ.</p><p>وَصَلَّى اللهُ عَلَى نَبِيِّنَا مُحَمَّدٍ، وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ تَسْلِيمًا مَزِيدًا.</p><p class="text-center">***</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="arabic-footnotes"><p><sup>(١)</sup> الصِّحَاحُ لِلْجَوْهَرِيِّ (٦/ ٢٨١٩).</p></div>
+                          <div class="book-running-footer" dir="rtl">
+                                  <span class="book-footer-ar" style="font-family:'29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif"></span>
+                                  <span>٣٩</span>
+                                </div>
+                        </div>
+                      </div>
+
+                      <div class="col-bangla" style="min-height:790px;--page-aspect:482 / 680">
+                        <div>
+                          <div class="book-running-header">
+                                  <span class="book-header-bn">শারহু মুতূনি ত্বালিবিল 'ইলম</span>
+                                  <span>٣٩</span>
+                                </div>
+                          <div class="bangla-text"><div class="verse"><p>৩৩- আর এটি (মানযূমাহটি) এসেছে যেন তা লুকায়িত মনিমুক্তা; আমি এর নামকরণ করেছি ‘মানযূমাতুল বাইকূনী’।</p><p>৩৪- এর কবিতাগুলো ত্রিশের অধিক চার সংখ্যায় (৩৪টি) এসেছে; অতঃপর কল্যাণের সাথে এর সমাপ্তি ঘটেছে।</p></div><p>তিনি (রাহিমাহুল্লাহ) বলেছেন: (<strong>وَقَدْ أَتَتْ كَالْجَوْهَرِ الْمَكْنُونِ</strong>) অর্থাৎ: সুরক্ষিত ও সংরক্ষিত<sup>(১)</sup>। (<strong>سَمَّيْتُهَا «مَنْظُومَةَ الْبَيْقُونِي»</strong>) তিনি এটি তার নিজ নামেই নামকরণ করেছেন (রাহিমাহুল্লাহ)।</p><p>(<strong>فَوْقَ الثَّلَاثِينَ بِأَرْبَعٍ أَتَتْ&nbsp;&nbsp;&nbsp;&nbsp;أَبْيَاتُهَا ثُمَّ بِخَيْرٍ خُتِمَتْ</strong>)</p><p>অর্থাৎ: এর শ্লোক সংখ্যা চৌত্রিশটি (৩৪)।</p><p>এর মাধ্যমেই লেখক (রাহিমাহুল্লাহ) ইলমে হাদীসের বিভিন্ন প্রকার সম্বলিত এই সারগর্ভ কাব্যটি শেষ করেছেন।</p><p>আল্লাহ তাআলা আমাদের নবী মুহাম্মাদ, তাঁর পরিবারবর্গ এবং তাঁর সকল সঙ্গীর ওপর অধিক পরিমাণে সালাত ও সালাম বর্ষণ করুন।</p><p class="text-center">***</p></div>
+                        </div>
+                        <div>
+                          <hr class="footnote-divider" /><div class="bangla-footnotes"><p><sup>(১)</sup> আস-সিহাহ লিল জাওহারী (৬/২৮১৯)।</p></div>
+                          <div class="book-running-footer">
+                                  <span class="book-footer-bn"></span>
+                                  <span>٣٩</span>
+                                </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+            <script>
+              let showSrc = true;
+              let showTr = true;
+              let currentPageIdx = 0;
+              const pageEls = Array.from(document.querySelectorAll('.page'));
+
+              function syncLayout() {
+                const isSingle = (showSrc && !showTr) || (!showSrc && showTr);
+                const bothHidden = !showSrc && !showTr;
+                document.querySelectorAll('.col-source').forEach(el => el.classList.toggle('hidden-col', !showSrc));
+                document.querySelectorAll('.col-bangla').forEach(el => el.classList.toggle('hidden-col', !showTr));
+                document.querySelectorAll('.side-by-side').forEach(el => el.classList.toggle('single-col', isSingle));
+                pageEls.forEach(el => el.classList.toggle('single-page-width', isSingle));
+                document.getElementById('empty-notice').classList.toggle('visible', bothHidden);
+                document.getElementById('btn-src').classList.toggle('active', showSrc);
+                document.getElementById('btn-tr').classList.toggle('active', showTr);
+              }
+              function toggleSource() { showSrc = !showSrc; syncLayout(); }
+              function toggleTranslation() { showTr = !showTr; syncLayout(); }
+              function jumpToPage(val) {
+                const raw = String(val || '').trim();
+                if (!raw) return;
+                let target = null;
+                if (raw.startsWith('pdf-page-')) {
+                  target = document.getElementById(raw);
+                } else {
+                  target = pageEls.find(el => el.getAttribute('data-printed-page') === raw) || document.getElementById('pdf-page-' + raw);
+                }
+                if (target) {
+                  currentPageIdx = pageEls.indexOf(target);
+                  const sel = document.getElementById('jump-select');
+                  if (sel) sel.value = target.id;
+                  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+              }
+              function stepPage(delta) {
+                const next = Math.max(0, Math.min(pageEls.length - 1, currentPageIdx + delta));
+                if (pageEls[next]) jumpToPage(pageEls[next].id);
+              }
+            </script>
+          </body></html>
