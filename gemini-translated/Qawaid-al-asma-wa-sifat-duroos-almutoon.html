@@ -16,6 +16,15 @@
           font-style: normal;
           font-display: swap;
         }
+        @font-face {
+    font-family: 'Uthman Naskh';
+    src: local('KFGQPC Uthman Taha Naskh'),
+         url('./fonts/UthmanTN1 Ver10.woff2') format('woff2'),
+         url('./fonts/UthmanTN1 Ver10.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         body {
@@ -145,14 +154,23 @@
           padding-bottom: 10px;
           margin-bottom: 20px;
         }
-        .arabic-text {
-          font-family: '29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif;
-          font-size: 1.48em;
-          line-height: 2.25;
-          color: #0f172a;
-          text-align: right;
-          direction: rtl;
-        }
+     .arabic-text {
+    font-family: 'Uthman Naskh', '29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif;
+    font-size: 1.55em;
+    line-height: 2.35;
+    color: #0f172a;
+    text-align: right;
+    direction: rtl;
+  }
+
+  .arabic-footnotes {
+    font-family: 'Uthman Naskh', '29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif;
+    font-size: 1.1em;
+    line-height: 2.05;
+    color: #475569;
+    direction: rtl;
+    text-align: right;
+  }
         .source-ltr .arabic-text {
           text-align: left;
           direction: ltr;
@@ -175,14 +193,6 @@
         .source-rtl .footnote-divider {
           margin-left: auto;
           margin-right: 0;
-        }
-        .arabic-footnotes {
-          font-family: '29LT Riwaya', '29LTRiwaya-Regular', '29LT Riwaya Regular', 'Amiri', 'Noto Naskh Arabic', serif;
-          font-size: 1.05em;
-          line-height: 1.95;
-          color: #475569;
-          direction: rtl;
-          text-align: right;
         }
         .bangla-footnotes {
           font-family: 'SolaimanLipi', 'Noto Sans Bengali', sans-serif;
