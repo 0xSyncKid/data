@@ -22,6 +22,17 @@
       "pages": 39,
       "file": "/gemini-translated/Qawaid-al-asma-wa-sifat-duroos-almutoon.html",
       "description": "Bilingual Arabic & contextual Bengali translation with tashkeel, footnotes, and jump-to-page navigation."
+    },
+    {
+      "slug": "taiseer-al-wusool",
+      "title": "Taiseer al-Wusool Sharh Thalathat al-Usool",
+      "arabicTitle": "تيسير الوصول شرح ثلاثة الأصول",
+      "banglaTitle": "তাইসীর উসুল শারহু সালাসাতিল উসুল",
+      "author": " ",
+      "category": "Aqeedah",
+      "pages": 39,
+      "file": "/gemini-translated/taiseer-thalathatul-usool.html",
+      "description": "Bilingual Arabic & contextual Bengali translation with tashkeel, footnotes, and jump-to-page navigation."
     }
   ]
 }
