@@ -33,6 +33,17 @@
       "pages": 39,
       "file": "/gemini-translated/taiseer-thalathatul-usool.html",
       "description": "Bilingual Arabic & contextual Bengali translation with tashkeel, footnotes, and jump-to-page navigation."
+    },
+    {
+      "slug": "unwanul-hikam",
+      "title": "Sharh Unwanul-Hikam",
+      "arabicTitle": "أواني الحكمة",
+      "banglaTitle": "উনওয়ানুল হিকাম",
+      "author": " ",
+      "category": "Tazkiyah",
+      "pages": 39,
+      "file": "/gemini-translated/unwanul-hikam.html",
+      "description": "Bilingual Arabic & contextual Bengali translation with tashkeel, footnotes, and jump-to-page navigation."
     }
   ]
 }
