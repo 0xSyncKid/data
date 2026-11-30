@@ -55,6 +55,28 @@
       "pages": 39,
       "file": "/gemini-translated/adab-talibulilm.html",
       "description": "Bilingual Arabic & contextual Bengali translation with tashkeel, footnotes, and jump-to-page navigation."
+    },
+    {
+      "slug": "sharh-nawaqidul-islam",
+      "title": "Sharh Nawaqid Al-Islam",
+      "arabicTitle": "شرح نواقض الاسلام",
+      "banglaTitle": "নওয়াকেদুল ইসলাম",
+      "author": "",
+      "category": "aqeedah",
+      "pages": 39,
+      "file": "/gemini-translated/sharh-nawaqidul-islam.html",
+      "description": "Bilingual Arabic & contextual Bengali translation with tashkeel, footnotes, and jump-to-page navigation."
+    },
+    {
+      "slug": "sharh-usool-sunnah-muzani",
+      "title": "Sharh Usool-Sunnah by Muzani",
+      "arabicTitle": "شرح السنة للإمام المزني",
+      "banglaTitle": "শারহুস সুন্নাহ",
+      "author": " ",
+      "category": "Aqeedah",
+      "pages": 39,
+      "file": "/gemini-translated/sharh-usool-sunnah-muzani.html",
+      "description": "Bilingual Arabic & contextual Bengali translation with tashkeel, footnotes, and jump-to-page navigation."
     }
   ]
 }
