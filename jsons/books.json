@@ -44,6 +44,17 @@
       "pages": 39,
       "file": "/gemini-translated/unwanul-hikam.html",
       "description": "Bilingual Arabic & contextual Bengali translation with tashkeel, footnotes, and jump-to-page navigation."
+    },
+    {
+      "slug": "adab-talibulilm",
+      "title": "Sharh Adab Talibul-Ilm",
+      "arabicTitle": "شرح أدب طالب العلم",
+      "banglaTitle": "আদব তালিবুল ইলম",
+      "author": " ",
+      "category": "Tazkiyah",
+      "pages": 39,
+      "file": "/gemini-translated/adab-talibulilm.html",
+      "description": "Bilingual Arabic & contextual Bengali translation with tashkeel, footnotes, and jump-to-page navigation."
     }
   ]
 }
